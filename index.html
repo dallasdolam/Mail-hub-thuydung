@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trelleborg Supply Chain Hub v5 · After Sale &amp; Purchasing Real-Time</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f4f5; color: #18181b; }
+    header { background: #18181b; color: #fff; padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; font-size: 15px; color: #eab308; letter-spacing: 0.3px; }
+    .sub-brand { font-size: 11px; color: #a1a1aa; font-weight: 400; margin-left: 6px; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    input[type="text"], input[type="number"], select { padding: 6px 9px; border-radius: 6px; border: 1px solid #3f3f46; background: #27272a; color: #fff; font-size: 12.5px; }
+    .light-input { background: #fff !important; color: #18181b !important; border: 1px solid #d4d4d8 !important; }
+    button, label.btn-label { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 6px; border: none; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; white-space: nowrap; }
+    .btn-yellow { background: #eab308; color: #18181b; } .btn-yellow:hover { background: #ca8a04; }
+    .btn-blue { background: #2563eb; color: #fff; } .btn-blue:hover { background: #1d4ed8; }
+    .btn-dark { background: #27272a; color: #fff; } .btn-dark:hover { background: #3f3f46; }
+    .btn-outline { background: #fff; color: #18181b; border: 1px solid #d4d4d8; } .btn-outline:hover { background: #e4e4e7; }
+    .btn-green { background: #15803d; color: #fff; } .btn-green:hover { background: #166534; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .live-bar { background: #0f172a; color: #e2e8f0; padding: 7px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #1e293b; }
+    .live-left, .live-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #64748b; }
+    .dot.on { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.25); animation: pulse 1.8s infinite; }
+    .dot.warn { background: #eab308; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.55); } 70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .live-chk { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: #cbd5e1; }
+
+    .nav-tabs { background: #fff; border-bottom: 1px solid #e4e4e7; padding: 0 18px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tab-btn { background: transparent; color: #52525b; border-radius: 0; padding: 10px 13px; border-bottom: 2px solid transparent; font-weight: 600; font-size: 13px; }
+    .tab-btn.active { color: #18181b; border-bottom-color: #eab308; }
+    .pill { background: #e4e4e7; color: #18181b; padding: 1px 7px; border-radius: 999px; font-size: 11px; margin-left: 4px; }
+
+    .layout { display: grid; grid-template-columns: 430px 1fr; height: calc(100vh - 138px); }
+    .sidebar { background: #fff; border-right: 1px solid #e4e4e7; overflow-y: auto; padding: 11px; }
+    .main { overflow-y: auto; padding: 16px 18px; }
+
+    .shift-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 9px; }
+    .shift-btn { padding: 7px 6px; font-size: 11.5px; justify-content: center; background: #f4f4f5; color: #3f3f46; border: 1px solid #d4d4d8; border-radius: 7px; }
+    .shift-btn.active { background: #18181b; color: #eab308; border-color: #18181b; }
+
+    .filter-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+    .chk-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #3f3f46; background: #f4f4f5; padding: 4px 8px; border-radius: 6px; border: 1px solid #e4e4e7; cursor: pointer; }
+
+    .mail-card { border: 1px solid #e4e4e7; border-radius: 8px; padding: 10px 11px; margin-bottom: 8px; cursor: pointer; background: #fff; transition: border-color 0.15s; }
+    .mail-card:hover { border-color: #a1a1aa; }
+    .mail-card.active { border-color: #ca8a04; background: #fefce8; }
+    .mail-card.done { opacity: 0.6; }
+    .mail-card.fresh { border-left: 4px solid #22c55e; }
+    .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: #71717a; gap: 6px; }
+    .subj { font-weight: 600; font-size: 13.5px; margin: 4px 0; line-height: 1.35; }
+    .snip { font-size: 12px; color: #52525b; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-top: 3px; }
+
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 600; margin: 2px 3px 2px 0; }
+    .b-as-doc { background: #ffedd5; color: #9a3412; }
+    .b-as-log { background: #fef3c7; color: #92400e; }
+    .b-pr { background: #fce7f3; color: #9d174d; }
+    .b-rfq { background: #dbeafe; color: #1e40af; }
+    .b-po { background: #ede9fe; color: #5b21b6; }
+    .b-inv { background: #ccfbf1; color: #115e59; }
+    .b-noise { background: #e4e4e7; color: #52525b; }
+    .b-high { background: #fee2e2; color: #991b1b; }
+    .b-code { background: #18181b; color: #eab308; }
+    .b-done { background: #dcfce7; color: #166534; }
+    .b-st { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .b-new { background: #22c55e; color: #fff; }
+    .b-cc { background: #f4f4f5; color: #71717a; border: 1px solid #d4d4d8; }
+    .b-lang-en { background: #e0f2fe; color: #0369a1; }
+    .b-lang-zh { background: #ffe4e6; color: #be123c; }
+    .b-lang-vi { background: #ecfccb; color: #3f6212; }
+
+    .panel { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 15px; margin-bottom: 13px; }
+    .mail-body { white-space: pre-wrap; font-size: 13px; line-height: 1.55; max-height: 225px; overflow-y: auto; background: #fafafa; padding: 12px; border-radius: 6px; border: 1px solid #e4e4e7; margin-top: 10px; }
+
+    .extract-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+    .extract-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+    .extract-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ex-chip { background: #fff; border: 1px solid #f59e0b; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
+    .ex-chip:hover { background: #fef3c7; }
+    .ex-lbl { color: #78350f; font-weight: 700; font-size: 11px; }
+
+    .trans-box { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.6; }
+    .trans-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; }
+    .trans-text { white-space: pre-wrap; color: #18181b; }
+    .glossary-bar { margin-top: 9px; padding: 8px 10px; background: #fefce8; border: 1px solid #fde047; border-radius: 6px; font-size: 12px; line-height: 1.55; }
+    .gl-chip { display: inline-block; background: #fff; border: 1px solid #eab308; border-radius: 4px; padding: 1px 6px; margin: 2px 4px 2px 0; font-size: 11.5px; }
+    textarea { width: 100%; min-height: 135px; padding: 10px; border-radius: 6px; border: 1px solid #d4d4d8; font-family: inherit; font-size: 13.5px; line-height: 1.5; }
+    .att-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: #f4f4f5; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 12px; margin: 4px 6px 4px 0; cursor: pointer; }
+    .att-chip:hover { background: #e4e4e7; }
+
+    .rules-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+    .reconnect-banner { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+
+    /* Comparison Table */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+    .kpi-card { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; padding: 11px 13px; }
+    .kpi-card.best { background: #f0fdf4; border-color: #86efac; }
+    .kpi-label { font-size: 11.5px; color: #52525b; font-weight: 600; text-transform: uppercase; }
+    .kpi-val { font-size: 16.5px; font-weight: 700; color: #18181b; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: #15803d; margin-top: 2px; font-weight: 600; }
+
+    .cmp-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 10px 0; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .cmp-wrap { overflow-x: auto; border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.cmp th { background: #18181b; color: #fafafa; padding: 9px 10px; text-align: left; font-weight: 600; border: 1px solid #27272a; white-space: nowrap; }
+    table.cmp th.num, table.cmp td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.cmp td { padding: 8px 10px; border: 1px solid #e4e4e7; vertical-align: middle; }
+    table.cmp tbody tr:nth-child(even) { background: #fafafa; }
+    table.cmp tbody tr:hover { background: #fefce8; }
+    .cell-best { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; box-shadow: inset 0 0 0 1.5px #22c55e; }
+    .cell-worst { background: #fef2f2 !important; color: #991b1b !important; }
+    .cell-miss { background: #f4f4f5 !important; color: #a1a1aa !important; font-style: italic; text-align: center !important; }
+    .best-tag { display: inline-block; background: #15803d; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; font-weight: 700; }
+    .warn-qty { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 10.5px; padding: 1px 5px; border-radius: 4px; margin-left: 4px; cursor: help; }
+    table.cmp tfoot td { background: #f4f4f5; font-weight: 700; border-top: 2px solid #a1a1aa; padding: 8px 10px; }
+    table.cmp tfoot tr.eval-row td { background: #f8fafc; font-weight: 600; border-top: 1px solid #cbd5e1; }
+    table.cmp tfoot tr.split-row td { background: #fefce8; color: #713f12; border-top: 1px solid #eab308; }
+    .eval-input { width: 100%; padding: 4px 6px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; color: #18181b; }
+
+    .map-box { background: #fafafa; border: 1px dashed #a1a1aa; border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 12.5px; }
+    .map-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #e4e4e7; }
+    .map-row:last-child { border-bottom: none; }
+    .map-fname { font-weight: 700; min-width: 190px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #52525b; align-items: center; }
+    .leg-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+    .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+    table.xls { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    table.xls th, table.xls td { border: 1px solid #e4e4e7; padding: 5px 7px; text-align: left; }
+    table.xls tr:first-child { background: #f4f4f5; font-weight: 600; }
+
+    .guide-box { background: #fefce8; border: 1px solid #fde047; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.55; margin-bottom: 14px; }
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 1100px) { .layout { grid-template-columns: 350px 1fr; } .split-2 { grid-template-columns: 1fr; } }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #18181b; color: #eab308; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <span class="brand">SUPPLY CHAIN HUB v5</span>
+      <span class="sub-brand">Ca Sáng: After Sale (TMSA/TVN &amp; DHL) · Ca Chiều: Purchasing (PR → RFQ → D365)</span>
+    </div>
+    <div class="top-bar">
+      <input id="myEmail" type="text" style="width: 120px;" placeholder="Tên mail (dung)" title="Dùng để tách mail gửi trực tiếp (To) và chỉ CC" />
+      <button class="btn-green" id="btnConnectRT" onclick="connectRealtimeFolder()">⚡ Kết nối Real-Time (OneDrive)</button>
+      <button class="btn-dark" onclick="loadDemoData()">Dữ liệu mẫu (Sáng &amp; Chiều)</button>
+    </div>
+  </header>
+
+  <div class="live-bar">
+    <div class="live-left">
+      <span class="dot" id="liveDot"></span>
+      <span id="liveStatusText">Chưa kết nối OneDrive · Bấm <strong>"⚡ Kết nối Real-Time (OneDrive)"</strong> chọn thư mục <code>SupplyChain_Hub</code> 1 lần duy nhất.</span>
+    </div>
+    <div class="live-right">
+      <label>Tự quét mỗi:
+        <select id="pollInterval" onchange="restartPollTimer()" style="padding:3px 7px;font-size:12px;">
+          <option value="10">10 giây</option>
+          <option value="15" selected>15 giây</option>
+          <option value="30">30 giây</option>
+          <option value="60">60 giây</option>
+          <option value="0">Tắt tự động</option>
+        </select>
+      </label>
+      <label class="live-chk"><input id="soundChk" type="checkbox" checked /> 🔔 Âm báo</label>
+      <button class="btn-dark btn-sm" id="btnManualScan" onclick="manualRescan()" disabled>🔄 Quét ngay</button>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tabMail" onclick="switchView('mail')">1. Lọc Mail Sáng / Chiều &amp; Dịch <span class="pill" id="cntAction">0</span></button>
+    <button class="tab-btn" id="tabQuote" onclick="switchView('quote')">2. So sánh giá trình Sếp (theo mã) <span class="pill" id="cntProj">0</span></button>
+    <button class="tab-btn" id="tabDirectXlsx" onclick="switchView('direct')">3. So sánh nhanh 2–6 file Excel</button>
+    <button class="tab-btn" id="tabTranslate" onclick="switchView('translate')">4. Dịch Anh / Trung ↔ Việt</button>
+    <div style="margin-left:auto; font-size:12px; color:#52525b;" id="summaryText">Sẵn sàng</div>
+  </div>
+
+  <!-- VIEW 1: MAIL TRIAGE -->
+  <div id="viewMail" class="layout">
+    <div class="sidebar">
+      <div id="reconnectBanner" class="reconnect-banner hidden">
+        <div style="font-size:12.5px;color:#14532d;">
+          <strong>Đã nhớ thư mục:</strong> <span id="savedDirName">SupplyChain_Hub</span><br>
+          Bấm 1 lần để chạy lại Real-Time hôm nay.
+        </div>
+        <button class="btn-green btn-sm" onclick="reconnectSavedFolder()">⚡ Bật lại Real-Time</button>
+      </div>
+
+      <!-- Shift Quick Tabs -->
+      <div class="shift-bar">
+        <button class="shift-btn active" id="shALL" onclick="setShiftFilter('ALL')">⚡ Tất cả (<span id="cntAllAct">0</span>)</button>
+        <button class="shift-btn" id="shAM" onclick="setShiftFilter('AM')">☀️ Ca Sáng (<span id="cntAM">0</span>)</button>
+        <button class="shift-btn" id="shPM" onclick="setShiftFilter('PM')">🌤 Ca Chiều (<span id="cntPM">0</span>)</button>
+      </div>
+
+      <div class="filter-row">
+        <select id="catFilter" class="light-input" onchange="renderMailList()" style="flex:1;">
+          <option value="ACTION">Cần xử lý (ẩn nhiễu &amp; CC)</option>
+          <optgroup label="☀️ Ca Sáng · After Sale">
+            <option value="Chứng từ TMSA / Clients">Chứng từ TMSA / Clients (Inv, PL)</option>
+            <option value="Booking / DHL / Logistics">Booking / DHL / Logistics (Open SO)</option>
+          </optgroup>
+          <optgroup label="🌤 Ca Chiều · Purchasing &amp; D365">
+            <option value="Đề nghị mua hàng (PR)">Đề nghị mua hàng (PR / Bản vẽ)</option>
+            <option value="Báo giá NCC (RFQ)">Báo giá NCC (RFQ)</option>
+            <option value="PO / Nhắc giao hàng">PO / Nhắc giao hàng (D365)</option>
+            <option value="Hóa đơn NCC (Post D365)">Hóa đơn NCC (Post D365)</option>
+          </optgroup>
+          <optgroup label="Khác">
+            <option value="CC">Chỉ mail CC (đọc sau)</option>
+            <option value="Thông báo tự động">Thông báo tự động (Nhiễu)</option>
+            <option value="ALL">Hiện toàn bộ email</option>
+          </optgroup>
+        </select>
+        <select id="langFilter" class="light-input" onchange="renderMailList()" style="width:96px;">
+          <option value="ALL">Mọi NN</option>
+          <option value="EN">Anh (EN)</option>
+          <option value="ZH">Trung (ZH)</option>
+          <option value="VI">Việt (VI)</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <select id="statusFilter" class="light-input" onchange="renderMailList()" style="flex:1;">
+          <option value="OPEN">Chưa xong</option>
+          <option value="ALL">Mọi trạng thái</option>
+          <option value="Chờ cập nhật Open SO">Chờ cập nhật Open SO</option>
+          <option value="Đã báo Kho & Log">Đã báo Kho &amp; Log</option>
+          <option value="Đã hỏi giá RFQ">Đã hỏi giá RFQ</option>
+          <option value="Đã lên PO D365">Đã lên PO D365</option>
+          <option value="Cần nhắc giao hàng">Cần nhắc giao hàng</option>
+          <option value="Đã Post Invoice D365">Đã Post Invoice D365</option>
+          <option value="Đã xong">Đã xong</option>
+        </select>
+        <label class="chk-pill"><input id="onlyAttChk" type="checkbox" onchange="renderMailList()" /> File</label>
+        <label class="chk-pill"><input id="onlyUrgentChk" type="checkbox" onchange="renderMailList()" /> Gấp</label>
+        <button class="btn-outline btn-sm" onclick="toggleCustomRules()">⚙ Luật</button>
+      </div>
+
+      <div id="customRulesBox" class="rules-box hidden">
+        <div style="font-weight:700;margin-bottom:5px;">Từ khóa lọc riêng (cách nhau dấu phẩy):</div>
+        <div style="margin-bottom:6px;">
+          <label>Ẩn / Nhiễu thêm:</label>
+          <input id="customNoiseInput" type="text" class="light-input" style="width:100%;margin-top:3px;" placeholder="VD: newsletter, digest, automated" />
+        </div>
+        <div style="margin-bottom:6px;">
+          <label>Ưu tiên GẤP thêm:</label>
+          <input id="customUrgentInput" type="text" class="light-input" style="width:100%;margin-top:3px;" placeholder="VD: delay, shortage, expedite, 紧急" />
+        </div>
+        <button class="btn-dark btn-sm" onclick="saveCustomRules()">Lưu &amp; Lọc lại</button>
+      </div>
+
+      <div class="filter-row">
+        <input id="searchBox" type="text" class="light-input" style="width:100%;" placeholder="Tìm SO, PO, Booking, SI, Bill, PRJ, NCC, tiêu đề..." oninput="renderMailList()" />
+      </div>
+
+      <div id="mailList"></div>
+    </div>
+
+    <div class="main" id="mailDetail">
+      <div class="guide-box">
+        <strong>Quy trình chuẩn hóa riêng cho chị Dung (Ca Sáng &amp; Ca Chiều):</strong><br>
+        • <strong>☀️ Ca Sáng (After Sale):</strong> Tự gom mail <em>Chứng từ TMSA/TVN/Clients</em> và <em>Booking / DHL / Logistics</em>; tự trích sẵn <strong>SO No, Booking No, SI No, Bill/AWB, Pick-up Date</strong> kèm nút copy 1 chạm dán vào file <code>Open Sale Order Line</code>; sẵn mẫu mail báo <strong>Kho xuất hàng</strong> &amp; báo <strong>Logistics giao hàng</strong>.<br>
+        • <strong>🌤 Ca Chiều (Purchasing &amp; D365):</strong> Tự phân nhóm <em>Đề nghị mua hàng (PR/Bản vẽ)</em>, <em>Báo giá NCC (RFQ)</em>, <em>PO / Nhắc giao hàng</em> và <em>Hóa đơn NCC (Post D365)</em>; bảng so sánh giá có thêm 3 dòng chấm <strong>Spec · Lead time · Thanh toán/VAT</strong> để trình sếp duyệt trước khi lên PO trên D365.
+      </div>
+      <div class="panel" style="color:#52525b; line-height:1.65;">
+        <strong>Bắt đầu ngay:</strong><br>
+        1. Bấm nút xanh <strong>"⚡ Kết nối Real-Time (OneDrive)"</strong> → chọn thư mục <code>SupplyChain_Hub</code> để nhận email thật tự động mỗi 15 giây.<br>
+        2. Hoặc bấm <strong>"Dữ liệu mẫu (Sáng &amp; Chiều)"</strong> ở góc trên phải để xem thử toàn bộ 7 tình huống thực tế (TMSA, DHL, PR bản vẽ, Báo giá Trung/Anh, Hóa đơn Post D365).
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: QUOTE COMPARISON BY PROJECT -->
+  <div id="viewQuote" class="main hidden" style="height: calc(100vh - 138px);">
+    <div id="projectList"></div>
+  </div>
+
+  <!-- VIEW 3: DIRECT MULTI-EXCEL COMPARE -->
+  <div id="viewDirect" class="main hidden" style="height: calc(100vh - 138px);">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong style="font-size:15px;">Bảng so sánh báo giá trình Sếp (2–6 file Excel .xlsx)</strong>
+          <div style="font-size:12.5px;color:#52525b;margin-top:3px;">Tự ghép cột đơn giá, tô xanh giá thấp nhất, kèm dòng đánh giá <strong>Spec · Lead time · VAT/Thanh toán</strong> để copy dán sang Excel trình sếp duyệt trước khi làm PO trên D365.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <label class="btn-label btn-yellow" for="directXlsxPicker">📊 Chọn 2–6 file .xlsx</label>
+          <input id="directXlsxPicker" type="file" accept=".xlsx,.xlsm" multiple style="display:none;" />
+          <button class="btn-dark" onclick="loadDirectDemoQuotes()">Nạp 3 báo giá mẫu để test</button>
+          <button class="btn-outline" onclick="copyComparePrompt('dự án này')">Copy Prompt cho Copilot Basic</button>
+        </div>
+      </div>
+    </div>
+    <div id="directCompareArea"></div>
+  </div>
+
+  <!-- VIEW 4: STANDALONE TRANSLATOR -->
+  <div id="viewTranslate" class="main hidden" style="height: calc(100vh - 138px);">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <strong style="font-size:15px;">Dịch nhanh Supply Chain / After Sale (Anh / Trung ↔ Việt)</strong>
+          <div style="font-size:12px;color:#52525b;margin-top:2px;">Dán nội dung mail tiếng Anh/Trung để dịch hiểu ý, hoặc nhập tiếng Việt để dịch gửi NCC/TMSA/Clients.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <select id="freeTransDir" class="light-input">
+            <option value="auto|vi">Tự nhận (Anh/Trung) → Tiếng Việt</option>
+            <option value="vi|en">Tiếng Việt → Tiếng Anh (EN)</option>
+            <option value="vi|zh-CN">Tiếng Việt → Tiếng Trung Giản thể (ZH)</option>
+            <option value="zh-CN|en">Tiếng Trung → Tiếng Anh (EN)</option>
+            <option value="en|zh-CN">Tiếng Anh → Tiếng Trung (ZH)</option>
+          </select>
+          <button class="btn-blue" id="btnFreeTrans" onclick="runStandaloneTranslate()">🌐 Dịch ngay</button>
+          <button class="btn-outline" onclick="copyStandaloneCopilotPrompt()">✨ Copy Prompt Copilot Basic (Mail mật)</button>
+        </div>
+      </div>
+      <div class="split-2">
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px;color:#52525b;">Văn bản gốc:</div>
+          <textarea id="freeTransSrc" style="min-height:220px;" placeholder="Dán nội dung email hoặc ý trả lời vào đây..."></textarea>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px;color:#1e40af;display:flex;justify-content:space-between;">
+            <span>Kết quả dịch:</span>
+            <a href="javascript:void(0)" onclick="copyFreeTransResult()" style="color:#15803d;text-decoration:none;">📋 Copy kết quả</a>
+          </div>
+          <textarea id="freeTransOut" style="min-height:220px;background:#f8fafc;" placeholder="Bản dịch hiển thị ở đây..."></textarea>
+        </div>
+      </div>
+      <div id="freeGlossaryOut"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BASE_TITLE = "Supply Chain Hub v5 · REAL-TIME";
+    let allEmails = [];
+    let allProjects = [];
+    let currentKey = null;
+    let shiftFilter = "ALL"; // ALL | AM | PM
+    const cmpContexts = {};
+    const translationCache = {};
+
+    let activeDirHandle = null;
+    let savedDirHandle = null;
+    let pollTimer = null;
+    let isScanning = false;
+    const parsedFileCache = {};
+    const freshMailKeys = new Set();
+    let unreadIncomingCount = 0;
+
+    const STATE_STORAGE_KEY = "sc_hub_mail_state_v5";
+    const EMAIL_KW_KEY = "sc_hub_my_email_kw";
+    const CUSTOM_RULES_KEY = "sc_hub_custom_rules_v5";
+
+    const STATUS_LIST = [
+      "Mới",
+      "Chờ cập nhật Open SO",
+      "Đã báo Kho & Log",
+      "Đã hỏi giá RFQ",
+      "Đã lên PO D365",
+      "Cần nhắc giao hàng",
+      "Đã Post Invoice D365",
+      "Đã xong"
+    ];
+
+    const CODE_PATTERNS = [
+      /\bPRJ[\-_]?\d{4,}\b/gi,
+      /\bSO[\-_]?\d{4,}\b/gi,
+      /\bPO[\s\-_#]?\d{4,}\b/gi,
+      /\bRFQ[\s\-_#]?\d{4,}\b/gi,
+      /\bPR[\-_]?\d{4,}\b/gi,
+      /\bREQ[\s\-_#]?\d{4,}\b/gi,
+    ];
+
+    const SC_GLOSSARY = [
+      { term: "TMSA", meaning: "Trelleborg Marine Systems Asia (gửi PO cho TVN / nhận PO từ Clients)" },
+      { term: "TVN", meaning: "Trelleborg Vietnam (nhà máy Việt Nam)" },
+      { term: "D365", meaning: "Hệ thống ERP Microsoft Dynamics 365 (tạo PO & Post Invoice)" },
+      { term: "SI", meaning: "Shipping Instruction (Hướng dẫn làm vận đơn/giao hàng)" },
+      { term: "Packing List", meaning: "Phiếu đóng gói hàng hóa" },
+      { term: "Commercial Invoice", meaning: "Hóa đơn thương mại xuất khẩu" },
+      { term: "B/L", meaning: "Bill of Lading (Vận đơn đường biển)" },
+      { term: "AWB", meaning: "Air Waybill (Vận đơn hàng không / DHL)" },
+      { term: "EXW", meaning: "Giao tại xưởng người bán (người mua lo vận chuyển)" },
+      { term: "FOB", meaning: "Giao lên tàu tại cảng xuất" },
+      { term: "CIF", meaning: "Giá gồm tiền hàng + bảo hiểm + cước tới cảng đích" },
+      { term: "DDP", meaning: "Giao tận kho người mua, người bán lo thuế & thủ tục" },
+      { term: "MOQ", meaning: "Số lượng đặt hàng tối thiểu" },
+      { term: "Lead time", meaning: "Thời gian sản xuất & giao hàng" },
+      { term: "ETD", meaning: "Ngày dự kiến xuất hàng" },
+      { term: "ETA", meaning: "Ngày dự kiến hàng tới" },
+      { term: "Net 30", meaning: "Thanh toán trong vòng 30 ngày" },
+      { term: "Excl. VAT", meaning: "Chưa bao gồm thuế VAT" },
+      { term: "Incl. VAT", meaning: "Đã bao gồm thuế VAT" },
+      { term: "报价", meaning: "Báo giá (Quotation)" },
+      { term: "询价", meaning: "Yêu cầu báo giá (RFQ)" },
+      { term: "单价", meaning: "Đơn giá (Unit price)" },
+      { term: "含税", meaning: "Đã bao gồm thuế/VAT" },
+      { term: "不含税", meaning: "Chưa bao gồm thuế/VAT" },
+      { term: "交期", meaning: "Thời gian giao hàng (Lead time)" },
+      { term: "运费", meaning: "Phí vận chuyển (Freight)" },
+      { term: "付款方式", meaning: "Điều kiện thanh toán" },
+      { term: "起订量", meaning: "Số lượng đặt tối thiểu (MOQ)" },
+      { term: "缺货", meaning: "Hết hàng (Out of stock)" },
+      { term: "发票", meaning: "Hóa đơn (Invoice)" },
+      { term: "装箱单", meaning: "Phiếu đóng gói (Packing list)" },
+      { term: "提单", meaning: "Vận đơn (B/L)" },
+      { term: "采购订单", meaning: "Đơn đặt hàng (PO)" },
+      { term: "紧急", meaning: "Khẩn cấp / Gấp (Urgent)" },
+      { term: "图纸", meaning: "Bản vẽ kỹ thuật (Drawing)" }
+    ];
+
+    const TEMPLATES = [
+      {
+        group: "AM_DOC", lang: "EN",
+        name: "☀️ [Sáng · TMSA/Client] Xác nhận PO & gửi Invoice / Packing List (EN)",
+        text: "Dear {sender},\n\nThank you for your email regarding {code}. Please find attached the Commercial Invoice and Packing List for your review and further arrangement.\n\nKindly let us know once the booking / pick-up schedule is confirmed so we can coordinate with our warehouse.\n\nBest regards,\nDung"
+      },
+      {
+        group: "AM_LOG", lang: "VI",
+        name: "☀️ [Sáng · Báo Kho] Thông báo lịch xuất hàng cho Kho (VN)",
+        text: "Chào team Kho,\n\nNhờ anh/chị chuẩn bị sẵn hàng xuất cho đơn {code} theo thông tin sau:\n- Booking / DHL No: {booking}\n- Bill / AWB No: {bill}\n- SI No: {si}\n- Ngày dự kiến lấy hàng (Pick-up date): {pickup}\n\nNhờ Kho xác nhận lại giúp em khi hàng đã đóng gói xong để em báo bên Logistics vào lấy nhé.\n\nEm cảm ơn,\nDung"
+      },
+      {
+        group: "AM_LOG", lang: "EN",
+        name: "☀️ [Sáng · Báo Logistics/DHL] Xác nhận lịch giao & lấy hàng (EN)",
+        text: "Dear {sender},\n\nRegarding shipment {code} (Booking: {booking} / Bill-AWB: {bill} / SI: {si}), our warehouse has been informed and the cargo will be ready for pick-up on {pickup}.\n\nPlease share the driver details and confirm the exact pick-up time.\n\nBest regards,\nDung"
+      },
+      {
+        group: "PM_PR", lang: "EN",
+        name: "🌤 [Chiều · Hỏi giá RFQ - EN] Gửi NCC hỏi giá theo đề nghị mua hàng",
+        text: "Dear {sender},\n\nWe are looking for a quotation for {code} as per the attached specification / drawing.\nPlease provide your best offer including:\n1. Unit price & Currency (specify VAT & delivery terms / Incoterms)\n2. Compliance with required specifications\n3. Earliest lead time after PO\n4. Payment terms & quotation validity\n\nKindly send your quotation by [ngày hạn] so we can complete our evaluation.\n\nBest regards,\nDung"
+      },
+      {
+        group: "PM_PR", lang: "ZH",
+        name: "🌤 [Chiều · Hỏi giá RFQ - ZH] Gửi NCC Tiếng Trung hỏi giá (询价单)",
+        text: "您好 {sender}，\n\n请参考附件中的图纸/规格要求，协助提供关于 {code} 的最新报价，并注明以下信息：\n1. 单价及币种（请注明是否含税、含运费及贸易条款 Incoterms）\n2. 规格材质是否完全符合图纸要求\n3. 下单后的最短交货期 (Lead time)\n4. 付款方式及报价有效期\n\n烦请于 [截止日期] 前回复，非常感谢！\n\n顺祝商祺，\nDung"
+      },
+      {
+        group: "PM_RFQ", lang: "EN",
+        name: "🌤 [Chiều · Báo giá - EN] Xin giảm giá & rút ngắn Lead time",
+        text: "Dear {sender},\n\nThank you for your quotation for {code}. We are preparing the price comparison for management approval. Your current pricing is slightly above our target budget — could you please offer your best discount and confirm if you can shorten the lead time?\n\nLooking forward to your revised quotation.\n\nBest regards,\nDung"
+      },
+      {
+        group: "PM_RFQ", lang: "ZH",
+        name: "🌤 [Chiều · Báo giá - ZH] Xin giảm giá & rút ngắn giao hàng (申请优惠价及交期)",
+        text: "您好 {sender}，\n\n感谢您对 {code} 的报价。我们正在整理比价表提交管理层审批。目前贵司的价格略高于目标预算，请问是否可以给予更有竞争力的优惠折扣，并确认能否缩短交期？\n\n期待您的更新报价，谢谢！\n\n顺祝商祺，\nDung"
+      },
+      {
+        group: "PM_PO", lang: "EN",
+        name: "🌤 [Chiều · Gửi PO - EN] Gửi PO từ D365 & yêu cầu xác nhận ngày giao",
+        text: "Dear {sender},\n\nPlease find attached our official Purchase Order {code} issued from our system.\nKindly confirm receipt of this PO and advise the confirmed delivery date to our factory.\n\nNote: Please include our PO number clearly on the Delivery Note and VAT Invoice upon delivery.\n\nBest regards,\nDung"
+      },
+      {
+        group: "PM_PO", lang: "ZH",
+        name: "🌤 [Chiều · Gửi PO - ZH] Gửi PO Tiếng Trung & xác nhận ngày giao (发送采购订单)",
+        text: "您好 {sender}，\n\n附件为我司正式采购订单 {code}，请查收并尽快回传签章确认，同时告知准确的交货日期。\n\n发货时请在送货单和发票上清楚注明我司采购订单号，谢谢配合！\n\n顺祝商祺，\nDung"
+      },
+      {
+        group: "PM_PO", lang: "EN",
+        name: "🌤 [Chiều · Nhắc giao hàng - EN] Nhắc NCC tới hạn giao hàng sau PO",
+        text: "Dear {sender},\n\nThis is a reminder regarding our open PO {code}. Could you please update the current production status and confirm that delivery will meet the agreed schedule? Please send us the shipping / delivery details in advance.\n\nBest regards,\nDung"
+      },
+      {
+        group: "PM_PO", lang: "ZH",
+        name: "🌤 [Chiều · Nhắc giao hàng - ZH] Hối tiến độ giao hàng NCC Trung Quốc (跟进交货)",
+        text: "您好 {sender}，\n\n跟进一下我司订单 {code} 的生产及出货进度。请确认是否可以按约定交期准时到货，并提前提供送货/物流信息，谢谢！\n\n顺祝商祺，\nDung"
+      },
+      {
+        group: "PM_INV", lang: "VI",
+        name: "🌤 [Chiều · Hóa đơn D365] Xác nhận nhận hóa đơn & báo bổ sung nếu thiếu (VN)",
+        text: "Chào anh/chị {sender},\n\nEm đã nhận được hóa đơn cho đơn hàng {code} và đã chuyển lên hệ thống D365 cho bộ phận Kế toán theo dõi. Nếu cần bổ sung chứng từ giao nhận (DO/CO/CQ), em sẽ báo lại anh/chị nhé.\n\nEm cảm ơn,\nDung"
+      },
+      {
+        group: "PM_RFQ", lang: "VI",
+        name: "🌤 [Chiều · Thương lượng VN] Hỏi giá / xin giá tốt hơn NCC Việt Nam",
+        text: "Chào anh/chị {sender},\n\nEm đã nhận được báo giá cho mã {code}. Nhờ anh/chị xem xét hỗ trợ thêm mức giá tốt hơn và xác nhận lại giúp em: đúng spec yêu cầu chưa, thời gian giao hàng sớm nhất và đã bao gồm VAT/vận chuyển chưa nhé.\n\nEm cảm ơn,\nDung"
+      }
+    ];
+
+    // =========================================================================
+    // INDEXEDDB + REAL-TIME DIRECTORY POLLING
+    // =========================================================================
+    function openHandleDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open("sc_hub_fs_db_v1", 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("handles")) req.result.createObjectStore("handles"); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveDirHandleToDB(handle) {
+      try { const db = await openHandleDB(); db.transaction("handles", "readwrite").objectStore("handles").put(handle, "hubDir"); } catch (e) {}
+    }
+    async function loadDirHandleFromDB() {
+      try {
+        const db = await openHandleDB();
+        return await new Promise(r => {
+          const req = db.transaction("handles", "readonly").objectStore("handles").get("hubDir");
+          req.onsuccess = () => r(req.result || null);
+          req.onerror = () => r(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    function playNotificationBeep() {
+      if (!document.getElementById("soundChk").checked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.22);
+      } catch (e) {}
+    }
+
+    window.addEventListener("focus", () => { unreadIncomingCount = 0; document.title = BASE_TITLE; });
+
+    function setLiveStatus(mode, textHtml) {
+      document.getElementById("liveDot").className = "dot" + (mode === "on" ? " on" : (mode === "warn" ? " warn" : ""));
+      document.getElementById("liveStatusText").innerHTML = textHtml;
+      document.getElementById("btnManualScan").disabled = !activeDirHandle;
+    }
+
+    async function connectRealtimeFolder() {
+      if (!window.showDirectoryPicker) return showToast("Hãy mở trang này qua đường dẫn https:// (GitHub Pages) bằng Microsoft Edge hoặc Chrome!");
+      try {
+        const dirHandle = await window.showDirectoryPicker({ id: "supplychain-hub", mode: "read" });
+        activeDirHandle = dirHandle; savedDirHandle = dirHandle;
+        await saveDirHandleToDB(dirHandle);
+        document.getElementById("reconnectBanner").classList.add("hidden");
+        Object.keys(parsedFileCache).forEach(k => delete parsedFileCache[k]);
+        freshMailKeys.clear();
+        await scanRealtimeFolder(true);
+        restartPollTimer();
+        showToast(`Đã bật Real-Time cho thư mục "${dirHandle.name}"!`);
+      } catch (err) {
+        if (err && err.name !== "AbortError") showToast("Không thể mở thư mục: " + err.message);
+      }
+    }
+
+    async function reconnectSavedFolder() {
+      if (!savedDirHandle) return connectRealtimeFolder();
+      try {
+        const perm = await savedDirHandle.requestPermission({ mode: "read" });
+        if (perm === "granted") {
+          activeDirHandle = savedDirHandle;
+          document.getElementById("reconnectBanner").classList.add("hidden");
+          await scanRealtimeFolder(true);
+          restartPollTimer();
+          showToast(`Đã bật lại Real-Time cho "${activeDirHandle.name}"!`);
+        } else showToast("Bạn chưa cấp quyền đọc thư mục.");
+      } catch (err) { connectRealtimeFolder(); }
+    }
+
+    function restartPollTimer() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = null;
+      const secs = parseInt(document.getElementById("pollInterval").value, 10) || 0;
+      if (activeDirHandle && secs > 0) pollTimer = setInterval(() => scanRealtimeFolder(false), secs * 1000);
+    }
+
+    async function manualRescan() {
+      if (!activeDirHandle) return;
+      await scanRealtimeFolder(false);
+      showToast("Đã quét kiểm tra email mới!");
+    }
+
+    async function findSubDirCI(dirHandle, targetLower) {
+      for await (const entry of dirHandle.values()) {
+        if (entry.kind === "directory" && entry.name.toLowerCase() === targetLower) return entry;
+      }
+      return null;
+    }
+
+    async function scanRealtimeFolder(isInitial) {
+      if (!activeDirHandle || isScanning) return;
+      isScanning = true;
+      try {
+        const emailsDir = await findSubDirCI(activeDirHandle, "emails");
+        const attDir = await findSubDirCI(activeDirHandle, "attachments");
+
+        const attByKey = {};
+        if (attDir) {
+          for await (const entry of attDir.values()) {
+            if (entry.kind !== "file") continue;
+            const name = entry.name;
+            const ext = name.includes(".") ? "." + name.split(".").pop().toLowerCase() : "";
+            let key = "", display = name;
+            if (name.includes("__")) { const idx = name.indexOf("__"); key = name.slice(0, idx); display = name.slice(idx + 2); }
+            if (key) {
+              const fMeta = await entry.getFile();
+              if (!attByKey[key]) attByKey[key] = [];
+              attByKey[key].push({ filename: name, display_name: display, ext, size_kb: Math.round((fMeta.size / 1024) * 10) / 10, fileHandle: entry, fileObj: null, demoSheets: null });
+            }
+          }
+        }
+
+        const targetMailDir = emailsDir || activeDirHandle;
+        const mailEntries = [];
+        for await (const entry of targetMailDir.values()) {
+          if (entry.kind !== "file") continue;
+          if (/\.(txt|eml)$/i.test(entry.name)) mailEntries.push({ entry, fMeta: await entry.getFile() });
+        }
+        mailEntries.sort((a, b) => (b.fMeta.lastModified || 0) - (a.fMeta.lastModified || 0));
+        const limited = mailEntries.slice(0, 400);
+
+        const prevKeys = new Set(allEmails.map(m => m.mail_key));
+        const stMap = loadStateMap();
+        const kw = myEmailInput.value.trim();
+        let hasAnyChange = isInitial || (limited.length !== allEmails.length);
+        const newlyArrived = [];
+        const rebuiltEmails = [];
+
+        for (const { entry, fMeta } of limited) {
+          const name = entry.name;
+          const cached = parsedFileCache[name];
+          let base;
+          if (cached && cached.mtime === fMeta.lastModified && cached.size === fMeta.size) {
+            base = cached.emailBase;
+          } else {
+            hasAnyChange = true;
+            const raw = await fMeta.text();
+            base = /\.eml$/i.test(name) ? parseEmlFile(raw, name, fMeta.lastModified) : parseMailTxt(raw, name, fMeta.lastModified);
+            parsedFileCache[name] = { mtime: fMeta.lastModified, size: fMeta.size, emailBase: base };
+          }
+
+          const folderAtts = attByKey[base.mail_key] || [];
+          const combinedAtts = base.embeddedAttachments ? [...base.embeddedAttachments, ...folderAtts] : folderAtts;
+          const meta = classifyMail(base, kw, combinedAtts);
+          const fullMail = {
+            ...base, ...meta,
+            attachments: combinedAtts,
+            status: (stMap[base.mail_key] && stMap[base.mail_key].status) || "Mới",
+            snippet: (base.body || "").replace(/\s+/g, " ").slice(0, 200)
+          };
+          if (!isInitial && !prevKeys.has(fullMail.mail_key)) { newlyArrived.push(fullMail); freshMailKeys.add(fullMail.mail_key); }
+          rebuiltEmails.push(fullMail);
+        }
+
+        const nowTime = new Date().toLocaleTimeString("vi-VN", { hour12: false });
+        if (hasAnyChange) {
+          allEmails = rebuiltEmails;
+          allProjects = buildProjects(allEmails);
+          updateCounters();
+          renderMailList();
+          if (!document.getElementById("viewQuote").classList.contains("hidden")) renderProjects();
+        }
+        if (newlyArrived.length > 0) {
+          const actionableNew = newlyArrived.filter(m => !m.is_noise && !m.is_cc_only);
+          if (actionableNew.length > 0) {
+            playNotificationBeep();
+            unreadIncomingCount += actionableNew.length;
+            document.title = `(${unreadIncomingCount} mới) ${BASE_TITLE}`;
+            showToast(`🔔 Có ${actionableNew.length} email mới cần xử lý vừa về!`);
+          }
+        }
+
+        const secs = parseInt(document.getElementById("pollInterval").value, 10) || 0;
+        const rateTxt = secs > 0 ? `tự quét mỗi ${secs}s` : "đang tắt tự quét";
+        setLiveStatus("on", `<strong>LIVE</strong> · Thư mục: <code>${esc(activeDirHandle.name)}</code> (${rateTxt}) · Kiểm tra lúc <strong>${nowTime}</strong> · ${allEmails.length} email`);
+      } catch (err) {
+        setLiveStatus("warn", `Tạm gián đoạn (${esc(err.message)}). Bấm "⚡ Kết nối Real-Time" để cấp lại quyền.`);
+      } finally { isScanning = false; }
+    }
+
+    (async function bootCheck() {
+      if (location.protocol === "file:") {
+        setLiveStatus("warn", `Đang mở dạng <code>file://</code> — hãy đưa file lên <strong>GitHub Pages (https://)</strong> để bật Real-Time ổn định nhất.`);
+      }
+      const saved = await loadDirHandleFromDB();
+      if (saved) {
+        savedDirHandle = saved;
+        try {
+          if ((await saved.queryPermission({ mode: "read" })) === "granted") {
+            activeDirHandle = saved; await scanRealtimeFolder(true); restartPollTimer(); return;
+          }
+        } catch (e) {}
+        document.getElementById("savedDirName").textContent = saved.name || "SupplyChain_Hub";
+        document.getElementById("reconnectBanner").classList.remove("hidden");
+        setLiveStatus("warn", `Đã nhớ thư mục <code>${esc(saved.name)}</code> · Bấm <strong>"⚡ Bật lại Real-Time"</strong> ở cột trái để tiếp tục.`);
+      }
+    })();
+
+    // =========================================================================
+    // STORAGE & HELPERS
+    // =========================================================================
+    function loadStateMap() { try { return JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || "{}"); } catch (e) { return {}; } }
+    function saveStateMap(map) { try { localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(map)); } catch (e) {} }
+    function loadCustomRules() { try { return JSON.parse(localStorage.getItem(CUSTOM_RULES_KEY) || '{"noise":"","urgent":""}'); } catch (e) { return { noise: "", urgent: "" }; } }
+
+    const myEmailInput = document.getElementById("myEmail");
+    try { myEmailInput.value = localStorage.getItem(EMAIL_KW_KEY) || "dung"; } catch (e) { myEmailInput.value = "dung"; }
+    myEmailInput.addEventListener("input", () => { try { localStorage.setItem(EMAIL_KW_KEY, myEmailInput.value.trim()); } catch (e) {} reclassifyAll(); });
+
+    (function initCustomRules() {
+      const r = loadCustomRules();
+      document.getElementById("customNoiseInput").value = r.noise || "";
+      document.getElementById("customUrgentInput").value = r.urgent || "";
+    })();
+    function toggleCustomRules() { document.getElementById("customRulesBox").classList.toggle("hidden"); }
+    function saveCustomRules() {
+      const rules = { noise: document.getElementById("customNoiseInput").value.trim(), urgent: document.getElementById("customUrgentInput").value.trim() };
+      try { localStorage.setItem(CUSTOM_RULES_KEY, JSON.stringify(rules)); } catch (e) {}
+      reclassifyAll(); showToast("Đã cập nhật bộ lọc tùy chỉnh!");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+    function copyText(txt, toastMsg) {
+      const fb = () => {
+        const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast(toastMsg || "Đã copy!"); } catch (e) { showToast("Hãy bôi đen Ctrl+C."); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast(toastMsg || "Đã copy!")).catch(fb);
+      else fb();
+    }
+
+    function switchView(v) {
+      ["mail","quote","direct","translate"].forEach(k => {
+        const idMap = { mail: "viewMail", quote: "viewQuote", direct: "viewDirect", translate: "viewTranslate" };
+        const tabMap = { mail: "tabMail", quote: "tabQuote", direct: "tabDirectXlsx", translate: "tabTranslate" };
+        document.getElementById(idMap[k]).classList.toggle("hidden", v !== k);
+        document.getElementById(tabMap[k]).classList.toggle("active", v === k);
+      });
+      if (v === "quote") renderProjects();
+    }
+
+    function setShiftFilter(sh) {
+      shiftFilter = sh;
+      ["ALL","AM","PM"].forEach(k => document.getElementById("sh" + k).classList.toggle("active", sh === k));
+      renderMailList();
+    }
+
+    // =========================================================================
+    // LANGUAGE DETECTION, TRANSLATION & AFTER SALE FIELD EXTRACTION
+    // =========================================================================
+    function detectLanguage(text) {
+      const s = String(text || "");
+      if ((s.match(/[\u4e00-\u9fff]/g) || []).length >= 3) return "ZH";
+      if ((s.match(/[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/gi) || []).length >= 4) return "VI";
+      return "EN";
+    }
+    function langBadge(lang) {
+      if (lang === "ZH") return '<span class="badge b-lang-zh">中文 ZH</span>';
+      if (lang === "VI") return '<span class="badge b-lang-vi">VI</span>';
+      return '<span class="badge b-lang-en">EN</span>';
+    }
+    function findGlossaryHits(text) {
+      const s = String(text || ""), sl = s.toLowerCase(), hits = [];
+      for (const g of SC_GLOSSARY) {
+        if (/[\u4e00-\u9fff]/.test(g.term)) { if (s.includes(g.term)) hits.push(g); }
+        else { const e = g.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); if (new RegExp(`\\b${e}\\b`, "i").test(sl)) hits.push(g); }
+      }
+      return hits;
+    }
+    function renderGlossaryHtml(text) {
+      const hits = findGlossaryHits(text);
+      if (!hits.length) return "";
+      return `<div class="glossary-bar"><strong>📘 Từ điển Supply Chain / After Sale (Offline):</strong><br>${hits.map(h => `<span class="gl-chip"><strong>${esc(h.term)}</strong>: ${esc(h.meaning)}</span>`).join("")}</div>`;
+    }
+
+    function extractOpenSOFields(mail) {
+      const text = `${mail.subject || ""}\n${mail.body || ""}`;
+      const matchOne = (pats) => {
+        for (const p of pats) {
+          const m = p.exec(text);
+          if (m && m[1]) return m[1].trim();
+        }
+        return "";
+      };
+      const so = matchOne([/\b(SO[\-_]?\d{4,})\b/i]);
+      const po = matchOne([/\b(PO[\s\-_#]?\d{4,})\b/i]);
+      const booking = matchOne([/(?:booking\s*(?:no\.?|number|#)?\s*[:#\-]?\s*)([A-Z0-9\-]{5,24})/i, /\b(BK[\-_]?[A-Z0-9]{4,})\b/i]);
+      const si = matchOne([/(?:SI\s*(?:no\.?|number|#)\s*[:#\-]?\s*)([A-Z0-9\-]{4,24})/i, /\b(SI[\-_]\d{4,})\b/i]);
+      const bill = matchOne([/(?:(?:bill|b\/l|bl|awb|waybill|dhl\s*(?:awb|no\.?|tracking)?)\s*(?:no\.?|number|#)?\s*[:#\-]?\s*)([A-Z0-9\-]{6,24})/i]);
+      const pickup = matchOne([/(?:(?:pick[\-\s]?up|pickup|etd|collection)\s*(?:date|time|on)?\s*[:\-]?\s*)([0-9]{1,4}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4}(?:\s+[0-9]{1,2}:[0-9]{2})?|[0-9]{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*[0-9]{0,4})/i]);
+      return { so, po, booking, si, bill, pickup };
+    }
+
+    function splitTextChunks(text, maxLen) {
+      const chunks = []; let cur = "";
+      for (const line of String(text || "").split("\n")) {
+        if ((cur + "\n" + line).length > maxLen) {
+          if (cur) chunks.push(cur);
+          if (line.length > maxLen) { for (let i = 0; i < line.length; i += maxLen) chunks.push(line.slice(i, i + maxLen)); cur = ""; }
+          else cur = line;
+        } else cur = cur ? (cur + "\n" + line) : line;
+      }
+      if (cur) chunks.push(cur);
+      return chunks.length ? chunks : [text];
+    }
+
+    async function translateOnline(text, sl, tl) {
+      const clean = String(text || "").trim();
+      if (!clean) return "";
+      const out = [];
+      for (const chunk of splitTextChunks(clean, 1400)) {
+        const resp = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(chunk)}`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        out.push((data && Array.isArray(data[0])) ? data[0].map(s => (s && s[0]) ? s[0] : "").join("") : "");
+      }
+      return out.join("\n");
+    }
+
+    async function translateCurrentMail() {
+      const m = allEmails.find(x => x.mail_key === currentKey);
+      if (!m) return;
+      const btn = document.getElementById("btnTransMail"), box = document.getElementById("mailTransContainer");
+      if (btn) btn.disabled = true;
+      box.innerHTML = `<div class="trans-box"><div class="trans-title">Đang dịch email sang Tiếng Việt...</div></div>`;
+      try {
+        const sl = m.lang === "ZH" ? "zh-CN" : (m.lang === "EN" ? "en" : "auto");
+        translationCache[m.mail_key] = { subjVi: await translateOnline(m.subject, sl, "vi"), bodyVi: await translateOnline(m.body.slice(0, 3800), sl, "vi") };
+        renderMailTranslationBox(m.mail_key);
+      } catch (err) {
+        box.innerHTML = `<div class="trans-box" style="background:#fef2f2;border-color:#fca5a5;"><div class="trans-title" style="color:#991b1b;">Mạng chặn dịch trực tuyến</div><div style="font-size:12.5px;color:#52525b;">Hãy bấm nút <strong>"✨ Copy Prompt dịch cho Copilot Basic"</strong> ngay phía trên.</div></div>`;
+      } finally { if (btn) btn.disabled = false; }
+    }
+
+    function renderMailTranslationBox(mailKey) {
+      const c = translationCache[mailKey], box = document.getElementById("mailTransContainer");
+      if (!c || !box) return;
+      box.innerHTML = `<div class="trans-box"><div class="trans-title"><span>🇻🇳 Bản dịch Tiếng Việt</span><button class="btn-outline btn-sm" onclick="copyCachedTranslation('${esc(mailKey)}')">Copy bản dịch</button></div><div style="font-weight:700;margin-bottom:6px;">Tiêu đề: ${esc(c.subjVi)}</div><div class="trans-text">${esc(c.bodyVi)}</div></div>`;
+    }
+    function copyCachedTranslation(mailKey) { const c = translationCache[mailKey]; if (c) copyText(`Tiêu đề: ${c.subjVi}\n\n${c.bodyVi}`, "Đã copy bản dịch!"); }
+    function copyCopilotTranslatePrompt() {
+      const m = allEmails.find(x => x.mail_key === currentKey); if (!m) return;
+      copyText(`Bạn là trợ lý Supply Chain & After Sale (TMSA/TVN). Hãy dịch email sau sang tiếng Việt, giữ nguyên mã SO/PO/Booking/SI/AWB/Spec/giá, và tóm tắt 3 ý: (1) Yêu cầu chính, (2) Mốc thời gian gấp, (3) Cần cập nhật vào Open Sale Order Line hoặc D365 không.\n\nTừ: ${m.from}\nTiêu đề: ${m.subject}\nNội dung:\n${m.body}`, "Đã copy Prompt dịch! Dán sang Copilot Basic.");
+    }
+
+    async function translateReplyDraft(targetLang) {
+      const raw = (document.getElementById("viDraftInput").value || "").trim();
+      if (!raw) return showToast("Hãy gõ ý trả lời bằng tiếng Việt trước!");
+      const m = allEmails.find(x => x.mail_key === currentKey);
+      const senderShort = m ? (m.from.split("<")[0].trim() || "Partner") : "Partner";
+      showToast(`Đang dịch sang ${targetLang === 'en' ? 'Tiếng Anh' : 'Tiếng Trung'}...`);
+      try {
+        const tr = await translateOnline(raw, "vi", targetLang);
+        const g = targetLang === "en" ? `Dear ${senderShort},\n\n` : `您好 ${senderShort}，\n\n`;
+        const s = targetLang === "en" ? `\n\nBest regards,\nDung` : `\n\n顺祝商祺，\nDung`;
+        document.getElementById("replyArea").value = g + tr + s;
+        showToast("Đã dịch xong câu trả lời!");
+      } catch (err) {
+        copyText(`Viết email Supply Chain chuyên nghiệp bằng ${targetLang === 'en' ? 'tiếng Anh' : 'tiếng Trung giản thể'} gửi ${senderShort} dựa trên ý sau:\n"${raw}"`, "Mạng chặn dịch → Đã copy Prompt cho Copilot Basic!");
+      }
+    }
+
+    async function runStandaloneTranslate() {
+      const src = document.getElementById("freeTransSrc").value.trim();
+      if (!src) return showToast("Hãy dán văn bản cần dịch!");
+      const [sl, tl] = document.getElementById("freeTransDir").value.split("|");
+      const btn = document.getElementById("btnFreeTrans"), out = document.getElementById("freeTransOut");
+      document.getElementById("freeGlossaryOut").innerHTML = renderGlossaryHtml(src);
+      btn.disabled = true; out.value = "Đang dịch...";
+      try { out.value = await translateOnline(src, sl, tl); showToast("Dịch xong!"); }
+      catch (err) { out.value = "[Không kết nối được dịch trực tuyến]\nBấm nút 'Copy Prompt Copilot Basic' ở góc trên phải."; }
+      finally { btn.disabled = false; }
+    }
+    function copyFreeTransResult() { const v = document.getElementById("freeTransOut").value.trim(); if (v) copyText(v, "Đã copy kết quả!"); }
+    function copyStandaloneCopilotPrompt() {
+      const src = document.getElementById("freeTransSrc").value.trim(); if (!src) return showToast("Hãy dán văn bản gốc!");
+      copyText(`Dịch chuyên ngành Supply Chain / Xuất nhập khẩu (${document.getElementById("freeTransDir").selectedOptions[0].text}), giữ nguyên mã hàng & số liệu:\n\n${src}`, "Đã copy Prompt dịch!");
+    }
+
+    // =========================================================================
+    // MAIL PARSING & WORKFLOW CLASSIFICATION (AM AFTER SALE vs PM PURCHASING)
+    // =========================================================================
+    function decodeBase64ToBytes(b64) { const bin = atob(String(b64 || "").replace(/[^A-Za-z0-9+/=]/g, "")); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+    function decodeQPToBytes(str, isH) {
+      let s = String(str || "").replace(/=\r?\n/g, ""); if (isH) s = s.replace(/_/g, " ");
+      const out = [];
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === "=" && /^[0-9A-Fa-f]{2}$/.test(s.slice(i + 1, i + 3))) { out.push(parseInt(s.slice(i + 1, i + 3), 16)); i += 2; }
+        else out.push(s.charCodeAt(i) & 0xff);
+      }
+      return new Uint8Array(out);
+    }
+    function decodeBytesCS(bytes, cs) {
+      const c = String(cs || "utf-8").toLowerCase().trim();
+      const map = { gb2312: "gb18030", gbk: "gb18030", utf8: "utf-8", "us-ascii": "utf-8" };
+      try { return new TextDecoder(map[c] || c).decode(bytes); } catch (e) { return new TextDecoder("utf-8").decode(bytes); }
+    }
+    function decodeMimeWord(val) {
+      return String(val || "").replace(/\?=\s+=\?/g, "?==?").replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi, (_, cs, enc, txt) => {
+        try { return decodeBytesCS(enc.toUpperCase() === "B" ? decodeBase64ToBytes(txt) : decodeQPToBytes(txt, true), cs); } catch (e) { return txt; }
+      });
+    }
+    function stripHtmlToText(h) { const d = new DOMParser().parseFromString(h || "", "text/html"); d.querySelectorAll("script,style").forEach(e => e.remove()); return (d.body ? d.body.innerText || d.body.textContent : "").replace(/\n{3,}/g, "\n\n").trim(); }
+    function splitHB(raw) { const m = /\r?\n\r?\n/.exec(raw); return m ? { headerRaw: raw.slice(0, m.index), bodyRaw: raw.slice(m.index + m[0].length) } : { headerRaw: raw, bodyRaw: "" }; }
+    function parseHdrs(hr) {
+      const h = {};
+      for (const l of String(hr || "").replace(/\r?\n[ \t]+/g, " ").split(/\r?\n/)) {
+        const i = l.indexOf(":"); if (i > 0) { const k = l.slice(0, i).trim().toLowerCase(), v = l.slice(i + 1).trim(); h[k] = h[k] ? (h[k] + ", " + v) : v; }
+      }
+      return h;
+    }
+
+    function parseEmlFile(rawText, filename, mtimeMs) {
+      const mailKey = filename.replace(/\.(eml|txt)$/i, ""), { headerRaw, bodyRaw } = splitHB(rawText), hdr = parseHdrs(headerRaw);
+      let plainBody = "", htmlBody = ""; const embeddedAttachments = [];
+      function walk(ph, pb) {
+        const ct = ph["content-type"] || "text/plain; charset=utf-8", cd = ph["content-disposition"] || "", cte = (ph["content-transfer-encoding"] || "").toLowerCase().trim(), ctl = ct.toLowerCase();
+        const bm = /boundary\s*=\s*"?([^";\r\n]+)"?/i.exec(ct);
+        if (ctl.startsWith("multipart/") && bm) {
+          for (const part of pb.split("--" + bm[1].trim()).slice(1)) { if (part.startsWith("--")) break; const s = splitHB(part.replace(/^\r?\n/, "")); walk(parseHdrs(s.headerRaw), s.bodyRaw); }
+          return;
+        }
+        const fnm = /filename\*?=(?:UTF-8'')?"?([^";\r\n]+)"?/i.exec(cd) || /name="?([^";\r\n]+)"?/i.exec(ct);
+        if ((/attachment/i.test(cd) || (fnm && !ctl.startsWith("text/plain") && !ctl.startsWith("text/html"))) && fnm) {
+          let an = decodeMimeWord(fnm[1].trim()); try { an = decodeURIComponent(an); } catch (e) {}
+          const ext = an.includes(".") ? "." + an.split(".").pop().toLowerCase() : "";
+          const bytes = cte === "base64" ? decodeBase64ToBytes(pb) : (cte === "quoted-printable" ? decodeQPToBytes(pb, false) : new TextEncoder().encode(pb));
+          if (bytes.length > 0 && !/inline/i.test(cd)) embeddedAttachments.push({ filename: `${mailKey}__${an}`, display_name: an, ext, size_kb: Math.round((bytes.length / 1024) * 10) / 10, fileHandle: null, fileObj: new File([bytes], an), demoSheets: null });
+          return;
+        }
+        const csm = /charset\s*=\s*"?([^";\r\n]+)"?/i.exec(ct), cs = csm ? csm[1] : "utf-8";
+        const txt = cte === "base64" ? decodeBytesCS(decodeBase64ToBytes(pb), cs) : (cte === "quoted-printable" ? decodeBytesCS(decodeQPToBytes(pb, false), cs) : pb);
+        if (ctl.includes("text/plain") && !plainBody) plainBody = txt.trim();
+        else if (ctl.includes("text/html") && !htmlBody) htmlBody = txt.trim();
+      }
+      walk(hdr, bodyRaw);
+      let dtStr = hdr["date"] ? (!isNaN(new Date(hdr["date"]).getTime()) ? new Date(hdr["date"]).toISOString().slice(0, 16).replace("T", " ") : hdr["date"].slice(0, 22)) : new Date(mtimeMs || Date.now()).toISOString().slice(0, 16).replace("T", " ");
+      return { mail_key: mailKey, from: decodeMimeWord(hdr["from"] || "(Không rõ)"), to: decodeMimeWord(hdr["to"] || ""), cc: decodeMimeWord(hdr["cc"] || ""), date: dtStr, subject: decodeMimeWord(hdr["subject"] || mailKey), body: plainBody || (htmlBody ? stripHtmlToText(htmlBody) : bodyRaw.slice(0, 4000)), embeddedAttachments, mtime: mtimeMs || Date.now() };
+    }
+
+    function parseMailTxt(raw, filename, mtimeMs) {
+      const fields = { FROM: "", TO: "", CC: "", DATE: "", SUBJECT: "", BODY: "" };
+      const regex = /^===(FROM|TO|CC|DATE|SUBJECT|BODY)===\s*$/gm;
+      const matches = []; let m;
+      while ((m = regex.exec(raw)) !== null) matches.push({ key: m[1], start: m.index, end: regex.lastIndex });
+      const mailKey = filename.replace(/\.txt$/i, "");
+      if (!matches.length) { fields.SUBJECT = mailKey; fields.BODY = raw.trim(); }
+      else { for (let i = 0; i < matches.length; i++) fields[matches[i].key] = raw.slice(matches[i].end, i + 1 < matches.length ? matches[i + 1].start : raw.length).trim(); }
+      return { mail_key: mailKey, from: fields.FROM || "(Không rõ)", to: fields.TO, cc: fields.CC, date: fields.DATE || new Date(mtimeMs || Date.now()).toISOString().slice(0, 16).replace("T", " "), subject: fields.SUBJECT || "(Không tiêu đề)", body: fields.BODY, mtime: mtimeMs || 0 };
+    }
+
+    function extractCodes(text) {
+      const found = [];
+      for (const pat of CODE_PATTERNS) {
+        for (const m of (text.match(pat) || [])) { const n = m.toUpperCase().trim().replace(/\s+/g, "-"); if (!found.includes(n)) found.push(n); }
+      }
+      return found;
+    }
+
+    function classifyMail(mail, myKeyword, attachments) {
+      const subj = (mail.subject || "").toLowerCase();
+      const frm = (mail.from || "").toLowerCase();
+      const body = (mail.body || "").toLowerCase();
+      const attNamesLower = (attachments || []).map(a => a.display_name).join(" ").toLowerCase();
+      const combined = `${subj} ${body.slice(0, 800)} ${attNamesLower}`;
+      const rules = loadCustomRules();
+      const extraNoise = (rules.noise || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+      const extraUrgent = (rules.urgent || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+
+      const noiseHits = ["do not reply", "noreply", "no-reply", "in teams", "shipment notification", "automated message", "unsubscribe", "security alert", "out of office", "automatic reply", ...extraNoise];
+      const is_noise = noiseHits.some(k => frm.includes(k) || subj.includes(k));
+
+      const kw = (myKeyword || "").trim().toLowerCase();
+      let is_direct_to = true, is_cc_only = false;
+      if (kw) {
+        is_direct_to = (mail.to || "").toLowerCase().includes(kw);
+        is_cc_only = !is_direct_to && (mail.cc || "").toLowerCase().includes(kw);
+      }
+
+      // 6 Workflow Categories (Morning After Sale vs Afternoon Purchasing/D365)
+      const invD365Hits = ["e-invoice", "einvoice", "vat invoice", "hóa đơn", "hoa don", "hdgtgt", "tax invoice", "d365", "post invoice", "发票", ".xml"];
+      const asDocHits = ["tmsa", "packing list", "commercial invoice", "after sale", "after-sale", "tvn", "ci & pl", "ci/pl"];
+      const asLogHits = ["booking", "dhl", "pick up", "pickup", "si no", "bill no", "b/l", "awb", "exw", "fob", "cif", "air", "sea", "shipment", "driver", "freight", "forwarder", "open sale order", "tài xế", "出货", "提单", "物流"];
+      const prHits = ["đề nghị mua", "de nghi mua", "purchase request", "pr-", "yêu cầu mua", "bản vẽ", "ban ve", "drawing", "spec", ".dwg", ".step", ".stp", "thiếu nguyên liệu", "chuyển mục đích", "图纸"];
+      const rfqHits = ["rfq", "quotation", "quote", "báo giá", "bao gia", "pricing", "chào giá", "报价", "询价", "单价"];
+      const poHits = ["purchase order", "po-", "po ", "so-", "đơn hàng", "don hang", "order confirm", "etd", "eta", "delivery schedule", "nhắc giao", "采购订单", "交期"];
+
+      let category = "Khác";
+      let shift = "PM"; // AM = After Sale, PM = Purchasing & D365
+
+      if (is_noise) { category = "Thông báo tự động"; shift = "NONE"; }
+      else if (invD365Hits.some(k => combined.includes(k)) && !asDocHits.some(k => combined.includes(k))) { category = "Hóa đơn NCC (Post D365)"; shift = "PM"; }
+      else if (asDocHits.some(k => combined.includes(k))) { category = "Chứng từ TMSA / Clients"; shift = "AM"; }
+      else if (asLogHits.some(k => combined.includes(k))) { category = "Booking / DHL / Logistics"; shift = "AM"; }
+      else if (rfqHits.some(k => combined.includes(k))) { category = "Báo giá NCC (RFQ)"; shift = "PM"; }
+      else if (prHits.some(k => combined.includes(k))) { category = "Đề nghị mua hàng (PR)"; shift = "PM"; }
+      else if (poHits.some(k => combined.includes(k))) { category = "PO / Nhắc giao hàng"; shift = "PM"; }
+
+      const urgentHits = ["urgent", "asap", "gấp", "khẩn", "today", "immediately", "deadline", "overdue", "delay", "紧急", "加急", ...extraUrgent];
+      let priority = "Thấp";
+      if (!is_noise) {
+        if (urgentHits.some(k => combined.includes(k))) priority = "Cao";
+        else if (is_direct_to && category !== "Khác") priority = "Trung bình";
+      }
+
+      const codes = extractCodes(`${mail.subject} ${mail.body.slice(0, 800)} ${attNamesLower}`);
+      const lang = detectLanguage(`${mail.subject} ${mail.body.slice(0, 600)}`);
+      const extracted = extractOpenSOFields(mail);
+
+      return { category, shift, priority, is_noise, is_cc_only, codes, lang, extracted };
+    }
+
+    function buildProjects(emails) {
+      const map = {};
+      for (const m of emails) {
+        for (const code of (m.codes || [])) {
+          if (!map[code]) map[code] = { code, emails: [], attachments: [] };
+          map[code].emails.push({ mail_key: m.mail_key, from: m.from, subject: m.subject, date: m.date, status: m.status });
+          for (const a of (m.attachments || [])) {
+            if (!map[code].attachments.some(x => x.filename === a.filename)) map[code].attachments.push({ ...a, from: m.from });
+          }
+        }
+      }
+      return Object.values(map).sort((a, b) => (b.attachments.length - a.attachments.length) || (b.emails.length - a.emails.length));
+    }
+
+    function reclassifyAll() {
+      const kw = myEmailInput.value.trim(), stMap = loadStateMap();
+      for (const m of allEmails) {
+        Object.assign(m, classifyMail(m, kw, m.attachments));
+        m.status = (stMap[m.mail_key] && stMap[m.mail_key].status) || m.status || "Mới";
+      }
+      allProjects = buildProjects(allEmails);
+      updateCounters(); renderMailList();
+      if (!document.getElementById("viewQuote").classList.contains("hidden")) renderProjects();
+    }
+
+    function updateCounters() {
+      const act = allEmails.filter(m => !m.is_noise && !m.is_cc_only && m.status !== "Đã xong");
+      const amCnt = act.filter(m => m.shift === "AM").length;
+      const pmCnt = act.filter(m => m.shift === "PM").length;
+      const noiseCnt = allEmails.filter(m => m.is_noise).length;
+      document.getElementById("cntAction").textContent = act.length;
+      document.getElementById("cntAllAct").textContent = act.length;
+      document.getElementById("cntAM").textContent = amCnt;
+      document.getElementById("cntPM").textContent = pmCnt;
+      document.getElementById("cntProj").textContent = allProjects.length;
+      document.getElementById("summaryText").textContent = `Tổng: ${allEmails.length} · Sáng: ${amCnt} · Chiều: ${pmCnt} · Nhiễu: ${noiseCnt}`;
+    }
+
+    // =========================================================================
+    // DEMO DATA MATCHING SISTER'S EXACT DAILY WORKFLOW
+    // =========================================================================
+    function getDemoQuoteFiles() {
+      return [
+        {
+          vendorLabel: "NCC A (Minh Tới - VN)", filename: "Quotation_VendorA_PRJ-002212.xlsx",
+          sheets: [{ name: "Quotation", rows: [
+            ["QUOTATION - VENDOR A", "", "", "", "", ""],
+            ["Item", "Description", "Qty", "Unit", "Unit Price (USD)", "Total (USD)"],
+            ["1", "Base Plate SS304 200x200", "50", "PCS", "18.50", "925.00"],
+            ["2", "Anchor Bolt M16x150", "200", "PCS", "1.80", "360.00"],
+            ["3", "Rubber Gasket EPDM", "50", "PCS", "4.20", "210.00"],
+            ["4", "Hex Nut M16 SS304", "400", "PCS", "0.45", "180.00"],
+            ["", "TOTAL (Excl. VAT)", "", "", "", "1,675.00"]
+          ]}]
+        },
+        {
+          vendorLabel: "NCC B (Văn Đăng - VN)", filename: "Quotation_VendorB_PRJ-002212.xlsx",
+          sheets: [{ name: "BaoGia", rows: [
+            ["STT", "Tên hạng mục / Quy cách", "Số lượng", "ĐVT", "Đơn giá (USD)", "Thành tiền"],
+            ["1", "Base Plate SS304 200x200mm", "50", "PCS", "17.20", "860.00"],
+            ["2", "Anchor Bolt M16x150", "200", "PCS", "2.05", "410.00"],
+            ["3", "Rubber Gasket EPDM", "50", "PCS", "3.90", "195.00"],
+            ["4", "Hex Nut M16 SS304", "400", "PCS", "0.50", "200.00"],
+            ["", "Tổng cộng chưa VAT", "", "", "", "1,665.00"]
+          ]}]
+        },
+        {
+          vendorLabel: "NCC C (Shenzhen Metal - CN)", filename: "Quotation_Shenzhen_PRJ-002212.xlsx",
+          sheets: [{ name: "Sheet1", rows: [
+            ["No.", "Item Description", "Q'ty", "UOM", "U/P", "Amount"],
+            ["1", "Base Plate SS304 200x200", "50", "PCS", "19.00", "950.00"],
+            ["2", "Anchor Bolt M16x150", "200", "PCS", "1.65", "330.00"],
+            ["3", "Rubber Gasket EPDM", "50", "PCS", "N/A", ""],
+            ["4", "Hex Nut M16 SS304", "400", "PCS", "0.40", "160.00"],
+            ["", "GRAND TOTAL", "", "", "", "1,440.00"]
+          ]}]
+        }
+      ];
+    }
+
+    function loadDemoData() {
+      const kw = myEmailInput.value.trim() || "dung", stMap = loadStateMap(), demos = getDemoQuoteFiles();
+      const rawSamples = [
+        {
+          mail_key: "20261206_080500_2001",
+          from: "TMSA Order Desk <orders@tmsa.trelleborg.com>", to: "dung.nguyen@trelleborg.com", cc: "aftersale@trelleborg.com",
+          date: "2026-12-06 08:05",
+          subject: "PO-004810 from TMSA to TVN / SO-000925 - Prepare Commercial Invoice & Packing List",
+          body: "Dear Dung,\n\nPlease find attached TMSA PO-004810 (linked to Client PO) for SO-000925.\nKindly issue Commercial Invoice & Packing List to TVN/TMSA and advise ready date for DHL booking arranged by TMSA.\n\nBest regards,\nTMSA After Sale",
+          attachments: []
+        },
+        {
+          mail_key: "20261206_083000_2002",
+          from: "Sandy Nguyen (BWS / DHL) <nhng@bws.dk>", to: "dung.nguyen@trelleborg.com", cc: "logistics@trelleborg.com",
+          date: "2026-12-06 08:30",
+          subject: "URGENT: Booking Confirmed EXW Air DHL / SO-000925",
+          body: "Dear Ms. Dung,\n\nPlease update Open Sale Order Line and inform warehouse for pickup:\n- SO No: SO-000925\n- Booking No: BK-SGN88214\n- SI No: SI-20260925\n- Bill No / AWB: 9619489165\n- Pick-up date: 08/12/2026 14:00\n\nDriver: Nguyen Thanh Sang (51H-27314). Please confirm ASAP.\n\nThanks,\nSandy",
+          attachments: []
+        },
+        {
+          mail_key: "20261206_131500_2003",
+          from: "Engineering Dept <eng@trelleborg.com>", to: "dung.nguyen@trelleborg.com", cc: "",
+          date: "2026-12-06 13:15",
+          subject: "Đề nghị mua hàng PR-001188 / PRJ-002212 - Base Plate & Bolt (kèm bản vẽ)",
+          body: "Chào chị Dung,\n\nGửi chị đề nghị mua hàng PR-001188 cho dự án PRJ-002212 (hàng đang thiếu nguyên liệu sản xuất):\n- Spec: SS304 theo bản vẽ đính kèm (Drawing Rev.B)\n- Thời hạn giao hàng yêu cầu: trước 20/12/2026\nNhờ chị gửi mail hỏi giá các NCC và làm bảng so sánh giá trình sếp giúp nhé.\n\nCảm ơn chị.",
+          attachments: []
+        },
+        {
+          mail_key: "20261206_140500_2004",
+          from: "王经理 - 深圳金属制品 (Shenzhen Metal) <wang@szmetal.cn>", to: "dung.nguyen@trelleborg.com", cc: "",
+          date: "2026-12-06 14:05",
+          subject: "紧急报价回复：PRJ-002212 底座配件报价单 (交期确认)",
+          body: "您好 Dung 小姐，\n\n附件是我们针对项目 PRJ-002212 的最新报价单。\n1. 报价为 EXW 深圳工厂价，不含税及运费。\n2. 交期为收到采购订单后 10 个工作日，付款方式 Net 30。\n3. 第3项 Rubber Gasket EPDM 缺货未报价。\n\n顺祝商祺，\n王经理",
+          attachments: [{ filename: "20261206_140500_2004__" + demos[2].filename, display_name: demos[2].filename, ext: ".xlsx", size_kb: 11.4, fileHandle: null, fileObj: null, demoSheets: demos[2].sheets }]
+        },
+        {
+          mail_key: "20261206_142000_2005",
+          from: "Tran Minh Toi <toi@vendor-a.vn>", to: "dung.nguyen@trelleborg.com", cc: "",
+          date: "2026-12-06 14:20",
+          subject: "RFQ Quotation for PRJ-002212 - Vendor A",
+          body: "Dear Ms. Dung,\n\nAttached is our quotation for PRJ-002212 (100% match drawing spec).\n- Lead time: 14 working days after PO.\n- Payment: Net 30, Excl. VAT.\n\nBest regards,\nMinh Toi",
+          attachments: [{ filename: "20261206_142000_2005__" + demos[0].filename, display_name: demos[0].filename, ext: ".xlsx", size_kb: 14.2, fileHandle: null, fileObj: null, demoSheets: demos[0].sheets }]
+        },
+        {
+          mail_key: "20261206_151000_2006",
+          from: "Ke Toan NCC <accounting@vendor-b.vn>", to: "dung.nguyen@trelleborg.com", cc: "",
+          date: "2026-12-06 15:10",
+          subject: "Gửi Hóa đơn điện tử (VAT E-Invoice) cho đơn hàng PO-003243 đã giao",
+          body: "Chào chị Dung,\n\nBên em gửi hóa đơn điện tử VAT cho lô hàng PO-003243 đã giao tới nhà máy TVN sáng nay. Nhờ chị kiểm tra và post invoice lên hệ thống D365 giúp kế toán bên em theo dõi thanh toán nhé.\n\nTrân trọng.",
+          attachments: []
+        },
+        {
+          mail_key: "20261206_153000_2007",
+          from: "DHL - DO NOT REPLY <noreply@dhl.com>", to: "dung.nguyen@trelleborg.com", cc: "",
+          date: "2026-12-06 15:30",
+          subject: "DHL Shipment Notification: 9619489165",
+          body: "Automated notification. Please do not reply.",
+          attachments: []
+        }
+      ];
+
+      allEmails = rawSamples.map(m => {
+        const meta = classifyMail(m, kw, m.attachments);
+        return { ...m, ...meta, status: (stMap[m.mail_key] && stMap[m.mail_key].status) || "Mới", snippet: m.body.replace(/\s+/g, " ").slice(0, 200) };
+      });
+      allProjects = buildProjects(allEmails);
+      currentKey = null;
+      updateCounters(); renderMailList();
+      showToast("Đã nạp 7 tình huống mẫu Ca Sáng (After Sale) & Ca Chiều (Purchasing/D365)!");
+    }
+
+    function catBadge(cat) {
+      if (cat === "Chứng từ TMSA / Clients") return '<span class="badge b-as-doc">☀️ Chứng từ TMSA</span>';
+      if (cat === "Booking / DHL / Logistics") return '<span class="badge b-as-log">☀️ Booking / DHL</span>';
+      if (cat === "Đề nghị mua hàng (PR)") return '<span class="badge b-pr">🌤 Đề nghị mua (PR)</span>';
+      if (cat === "Báo giá NCC (RFQ)") return '<span class="badge b-rfq">🌤 Báo giá (RFQ)</span>';
+      if (cat === "PO / Nhắc giao hàng") return '<span class="badge b-po">🌤 PO / Giao hàng</span>';
+      if (cat === "Hóa đơn NCC (Post D365)") return '<span class="badge b-inv">🌤 Hóa đơn D365</span>';
+      if (cat === "Thông báo tự động") return '<span class="badge b-noise">Nhiễu</span>';
+      return '<span class="badge b-noise">Khác</span>';
+    }
+
+    function renderMailList() {
+      const cat = document.getElementById("catFilter").value;
+      const lang = document.getElementById("langFilter").value;
+      const st = document.getElementById("statusFilter").value;
+      const onlyAtt = document.getElementById("onlyAttChk").checked;
+      const onlyUrg = document.getElementById("onlyUrgentChk").checked;
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+
+      const filtered = allEmails.filter(m => {
+        if (cat === "ACTION" && (m.is_noise || m.is_cc_only)) return false;
+        else if (cat === "CC" && !m.is_cc_only) return false;
+        else if (!["ACTION", "CC", "ALL"].includes(cat) && m.category !== cat) return false;
+
+        if (cat === "ACTION" && shiftFilter !== "ALL" && m.shift !== shiftFilter) return false;
+        if (lang !== "ALL" && m.lang !== lang) return false;
+        if (onlyAtt && (!m.attachments || !m.attachments.length)) return false;
+        if (onlyUrg && m.priority !== "Cao") return false;
+        if (st === "OPEN" && m.status === "Đã xong") return false;
+        else if (st !== "OPEN" && st !== "ALL" && m.status !== st) return false;
+
+        if (q) {
+          const ex = m.extracted || {};
+          const hay = `${m.from} ${m.subject} ${m.body} ${(m.codes || []).join(" ")} ${ex.booking} ${ex.si} ${ex.bill}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const box = document.getElementById("mailList");
+      if (!filtered.length) { box.innerHTML = '<div style="font-size:13px;color:#71717a;padding:10px;">Không có email nào khớp bộ lọc.</div>'; return; }
+
+      box.innerHTML = filtered.map(m => {
+        const isFresh = freshMailKeys.has(m.mail_key);
+        const codesHtml = (m.codes || []).map(c => `<span class="badge b-code">${esc(c)}</span>`).join("");
+        const attHtml = m.attachments.length ? `<span class="badge b-cc">📎 ${m.attachments.length}</span>` : "";
+        const urgHtml = m.priority === "Cao" ? '<span class="badge b-high">GẤP</span>' : "";
+        const freshHtml = isFresh ? '<span class="badge b-new">MỚI VỀ</span>' : "";
+        const ccHtml = m.is_cc_only ? '<span class="badge b-cc">Chỉ CC</span>' : "";
+        const stHtml = m.status === "Đã xong" ? '<span class="badge b-done">Đã xong</span>' : (m.status !== "Mới" ? `<span class="badge b-st">${esc(m.status)}</span>` : "");
+        return `
+          <div class="mail-card ${currentKey === m.mail_key ? 'active' : ''} ${m.status === 'Đã xong' ? 'done' : ''} ${isFresh ? 'fresh' : ''}" onclick="selectMail('${esc(m.mail_key)}')">
+            <div class="meta"><span>${esc(m.from)}</span><span>${esc(m.date)}</span></div>
+            <div class="subj">${esc(m.subject)}</div>
+            <div>${freshHtml}${urgHtml}${langBadge(m.lang)}${catBadge(m.category)}${codesHtml}${attHtml}${ccHtml}${stHtml}</div>
+            <div class="snip">${esc(m.snippet)}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function copyOpenSOLine() {
+      const m = allEmails.find(x => x.mail_key === currentKey);
+      if (!m) return;
+      const ex = m.extracted || {};
+      const row = [ex.so || "", ex.po || "", ex.booking || "", ex.si || "", ex.bill || "", ex.pickup || "", m.subject || ""].join("\t");
+      copyText(row, "Đã copy dòng thông tin (SO | PO | Booking | SI | Bill | Pick-up) để dán thẳng vào file Open Sale Order Line!");
+    }
+
+    function pickBestTemplateIndex(m) {
+      if (m.category === "Chứng từ TMSA / Clients") return 0;
+      if (m.category === "Booking / DHL / Logistics") return 1;
+      if (m.category === "Đề nghị mua hàng (PR)") return m.lang === "ZH" ? 4 : 3;
+      if (m.category === "Báo giá NCC (RFQ)") return m.lang === "ZH" ? 6 : (m.lang === "VI" ? 12 : 5);
+      if (m.category === "PO / Nhắc giao hàng") return m.lang === "ZH" ? 10 : 9;
+      if (m.category === "Hóa đơn NCC (Post D365)") return 11;
+      return m.lang === "ZH" ? 6 : 5;
+    }
+
+    function selectMail(key) {
+      currentKey = key;
+      freshMailKeys.delete(key);
+      renderMailList();
+      const m = allEmails.find(x => x.mail_key === key);
+      if (!m) return;
+
+      const attHtml = m.attachments.length
+        ? `<div style="margin-top:10px;"><strong>File đính kèm:</strong><br>` +
+          m.attachments.map((a, idx) => `<span class="att-chip" onclick="previewSingleAttachment('${esc(m.mail_key)}', ${idx})">📄 ${esc(a.display_name)} (${a.size_kb} KB)</span>`).join("") +
+          `</div><div id="singleAttPreview"></div>`
+        : "";
+
+      const ex = m.extracted || {};
+      const exPairs = [
+        ["SO No", ex.so], ["PO No", ex.po], ["Booking No", ex.booking],
+        ["SI No", ex.si], ["Bill / AWB", ex.bill], ["Pick-up Date", ex.pickup]
+      ].filter(p => p[1]);
+
+      const extractBoxHtml = exPairs.length
+        ? `<div class="extract-box">
+            <div class="extract-head">
+              <span>📌 Số liệu tự bóc cho Open Sale Order Line / Kho / Logistics (bấm vào từng ô để Copy):</span>
+              <button class="btn-yellow btn-sm" onclick="copyOpenSOLine()">📋 Copy cả dòng dán Excel</button>
+            </div>
+            <div class="extract-grid">
+              ${exPairs.map(([lbl, val]) => `<span class="ex-chip" onclick="copyText('${esc(val)}', 'Đã copy ${esc(lbl)}: ${esc(val)}')"><span class="ex-lbl">${lbl}:</span> <strong>${esc(val)}</strong></span>`).join("")}
+            </div>
+          </div>`
+        : "";
+
+      const stOptions = STATUS_LIST.map(s => `<option value="${esc(s)}" ${m.status === s ? 'selected' : ''}>${esc(s)}</option>`).join("");
+      const defTpl = pickBestTemplateIndex(m);
+      const tplOptions = TEMPLATES.map((t, i) => `<option value="${i}" ${i === defTpl ? 'selected' : ''}>${esc(t.name)}</option>`).join("");
+
+      const translateBar = (m.lang !== "VI")
+        ? `<button class="btn-blue btn-sm" id="btnTransMail" onclick="translateCurrentMail()">🌐 Dịch email (${m.lang === 'ZH' ? 'Trung' : 'Anh'} → Việt)</button>
+           <button class="btn-outline btn-sm" onclick="copyCopilotTranslatePrompt()">✨ Copy Prompt Copilot Basic</button>`
+        : `<button class="btn-outline btn-sm" onclick="copyCopilotTranslatePrompt()">✨ Tóm tắt bằng Copilot Basic</button>`;
+
+      document.getElementById("mailDetail").innerHTML = `
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+            <div style="font-size:12px;color:#71717a;">
+              <strong>Từ:</strong> ${esc(m.from)} · ${esc(m.date)}<br>
+              <strong>To:</strong> ${esc(m.to)} ${m.cc ? " | <strong>CC:</strong> " + esc(m.cc) : ""}
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <select id="mailStatus" class="light-input" onchange="updateStatus('${esc(m.mail_key)}', this.value)">${stOptions}</select>
+              <button class="btn-outline btn-sm" onclick="copyCurrentSubject()">Copy Tiêu đề</button>
+            </div>
+          </div>
+
+          <h2 style="margin:8px 0 6px;font-size:16.5px;">${esc(m.subject)}</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;">
+            <div>${langBadge(m.lang)} ${catBadge(m.category)} ${(m.codes || []).map(c => `<span class="badge b-code">${esc(c)}</span>`).join("")}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">${translateBar}</div>
+          </div>
+
+          ${extractBoxHtml}
+          ${attHtml}
+          <div class="mail-body">${esc(m.body)}</div>
+          ${renderGlossaryHtml(m.subject + "\n" + m.body)}
+          <div id="mailTransContainer"></div>
+        </div>
+
+        <div class="panel">
+          <div style="font-weight:700;margin-bottom:8px;">Soạn mail nhanh theo quy trình Sáng/Chiều &amp; Dịch 2 chiều</div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:10px;">
+            <div style="font-size:12px;font-weight:600;color:#3f3f46;margin-bottom:5px;">Nhập ý tiếng Việt để tự dịch gửi NCC / TMSA / Khách:</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input id="viDraftInput" type="text" class="light-input" style="flex:1;min-width:220px;" placeholder="VD: Hàng đã sẵn sàng tại kho TVN, nhờ DHL báo tài xế lấy lúc 2h chiều..." />
+              <button class="btn-blue btn-sm" onclick="translateReplyDraft('en')">→ Dịch Tiếng Anh</button>
+              <button class="btn-dark btn-sm" onclick="translateReplyDraft('zh-CN')">→ Dịch Tiếng Trung</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <select id="tplSelect" class="light-input" style="flex:1;">${tplOptions}</select>
+            <button class="btn-dark btn-sm" onclick="applyTemplate()">Áp dụng mẫu</button>
+            <button class="btn-outline btn-sm" onclick="copyCopilotReplyPrompt()">Copy Prompt Copilot Basic</button>
+          </div>
+          <textarea id="replyArea"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn-green" onclick="copyReply()">📋 Copy nội dung dán vào Outlook</button>
+            <button class="btn-yellow" onclick="updateStatus('${esc(m.mail_key)}', 'Đã xong')">✔ Đánh dấu Đã xong</button>
+          </div>
+        </div>`;
+      applyTemplate();
+      if (translationCache[m.mail_key]) renderMailTranslationBox(m.mail_key);
+    }
+
+    function copyCurrentSubject() { const m = allEmails.find(x => x.mail_key === currentKey); if (m) copyText(m.subject, "Đã copy tiêu đề để tìm nhanh trên New Outlook!"); }
+    function applyTemplate() {
+      const m = allEmails.find(x => x.mail_key === currentKey); if (!m) return;
+      const idx = parseInt(document.getElementById("tplSelect").value, 10) || 0;
+      const senderShort = m.from.split("<")[0].trim() || "Partner";
+      const code = (m.codes && m.codes.length) ? m.codes[0] : m.subject;
+      const ex = m.extracted || {};
+      const text = TEMPLATES[idx].text
+        .replaceAll("{sender}", senderShort)
+        .replaceAll("{code}", code)
+        .replaceAll("{booking}", ex.booking || "[điền Booking No]")
+        .replaceAll("{bill}", ex.bill || "[điền Bill/AWB No]")
+        .replaceAll("{si}", ex.si || "[điền SI No]")
+        .replaceAll("{pickup}", ex.pickup || "[điền ngày giờ lấy hàng]");
+      document.getElementById("replyArea").value = text;
+    }
+    function copyReply() { const txt = document.getElementById("replyArea").value.trim(); if (!txt) return showToast("Chưa có nội dung!"); copyText(txt, "Đã copy! Dán (Ctrl+V) vào New Outlook."); }
+    function copyCopilotReplyPrompt() {
+      const m = allEmails.find(x => x.mail_key === currentKey); if (!m) return;
+      const vi = (document.getElementById("viDraftInput")?.value || "").trim();
+      copyText(`Bạn là chuyên viên Supply Chain & After Sale. Hãy soạn thư trả lời lịch sự, đúng ngôn ngữ email gốc (kèm bản dịch tiếng Việt bên dưới).${vi ? "\nÝ chính: " + vi : ""}\n\nTừ: ${m.from}\nTiêu đề: ${m.subject}\nNội dung:\n${m.body}`, "Đã copy Prompt! Dán sang Copilot Basic.");
+    }
+    function updateStatus(key, status) {
+      const stMap = loadStateMap(); stMap[key] = { ...(stMap[key] || {}), status }; saveStateMap(stMap);
+      const m = allEmails.find(x => x.mail_key === key); if (m) m.status = status;
+      updateCounters(); renderMailList(); showToast(`Trạng thái: ${status}`);
+    }
+
+    // =========================================================================
+    // ZERO-DEPENDENCY .XLSX PARSER & BOSS-APPROVAL QUOTE COMPARISON ENGINE
+    // =========================================================================
+    async function resolveAttFile(a) { return a.fileObj || (a.fileHandle ? await a.fileHandle.getFile() : null); }
+    async function inflateRaw(bytes) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()); }
+    async function unzipEntries(ab) {
+      const bytes = new Uint8Array(ab), dv = new DataView(ab), dec = new TextDecoder("utf-8");
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (bytes[i] === 0x50 && bytes[i+1] === 0x4b && bytes[i+2] === 0x05 && bytes[i+3] === 0x06) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error("Không phải file .xlsx hợp lệ.");
+      const cdCount = dv.getUint16(eocd + 10, true), entries = {};
+      let off = dv.getUint32(eocd + 16, true);
+      for (let i = 0; i < cdCount; i++) {
+        if (dv.getUint32(off, true) !== 0x02014b50) break;
+        const method = dv.getUint16(off + 10, true), compSize = dv.getUint32(off + 20, true), nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true), lo = dv.getUint32(off + 42, true);
+        const name = dec.decode(bytes.subarray(off + 46, off + 46 + nl));
+        off += 46 + nl + el + cl;
+        entries[name.toLowerCase()] = { name, method, compSize, localOff: lo };
+      }
+      async function getText(p) {
+        const e = entries[p]; if (!e) return null;
+        const start = e.localOff + 30 + dv.getUint16(e.localOff + 26, true) + dv.getUint16(e.localOff + 28, true);
+        const comp = bytes.subarray(start, start + e.compSize);
+        return dec.decode(e.method === 0 ? comp : await inflateRaw(comp));
+      }
+      return { entries, getText };
+    }
+    function colRefToIndex(ref) { const m = /^[A-Z]+/i.exec(ref || ""); if (!m) return -1; let idx = 0; for (const ch of m[0].toUpperCase()) idx = idx * 26 + (ch.charCodeAt(0) - 64); return idx - 1; }
+    function colIdxToLetter(idx) { let s = "", n = idx + 1; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
+
+    async function parseXlsxFile(fileObj) {
+      const { entries, getText } = await unzipEntries(await fileObj.arrayBuffer()), parser = new DOMParser(), ss = [];
+      const ssXml = await getText("xl/sharedstrings.xml");
+      if (ssXml) {
+        for (const si of parser.parseFromString(ssXml, "application/xml").getElementsByTagName("si")) {
+          let t = ""; for (const el of si.getElementsByTagName("t")) t += el.textContent || ""; ss.push(t);
+        }
+      }
+      const defs = [], relMap = {};
+      const relsXml = await getText("xl/_rels/workbook.xml.rels");
+      if (relsXml) {
+        for (const r of parser.parseFromString(relsXml, "application/xml").getElementsByTagName("Relationship")) {
+          let tgt = (r.getAttribute("Target") || "").replace(/^\/+/, "");
+          if (!tgt.toLowerCase().startsWith("xl/")) tgt = "xl/" + tgt;
+          relMap[r.getAttribute("Id")] = tgt.toLowerCase();
+        }
+      }
+      const wbXml = await getText("xl/workbook.xml");
+      if (wbXml) {
+        const sheets = parser.parseFromString(wbXml, "application/xml").getElementsByTagName("sheet");
+        for (let i = 0; i < sheets.length && defs.length < 6; i++) {
+          const rid = sheets[i].getAttribute("r:id") || sheets[i].getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          if (relMap[rid] && entries[relMap[rid]]) defs.push({ name: sheets[i].getAttribute("name") || ("Sheet" + (i + 1)), path: relMap[rid] });
+        }
+      }
+      if (!defs.length) Object.keys(entries).filter(k => k.startsWith("xl/worksheets/sheet") && k.endsWith(".xml")).sort().slice(0, 6).forEach((p, i) => defs.push({ name: "Sheet" + (i + 1), path: p }));
+
+      const out = [];
+      for (const sd of defs) {
+        const sXml = await getText(sd.path); if (!sXml) continue;
+        const rowEls = parser.parseFromString(sXml, "application/xml").getElementsByTagName("row"), rows = [];
+        let maxC = 0;
+        for (let r = 0; r < rowEls.length && rows.length < 250; r++) {
+          const rowArr = [];
+          for (const cell of rowEls[r].getElementsByTagName("c")) {
+            let ci = colRefToIndex(cell.getAttribute("r")); if (ci < 0) ci = rowArr.length; if (ci >= 20) continue;
+            const t = cell.getAttribute("t") || ""; let val = "";
+            if (t === "s") { const v = cell.getElementsByTagName("v")[0]; val = v ? (ss[parseInt(v.textContent, 10)] || "") : ""; }
+            else if (t === "inlineStr") { for (const el of cell.getElementsByTagName("t")) val += el.textContent || ""; }
+            else { const v = cell.getElementsByTagName("v")[0]; val = v ? (v.textContent || "") : ""; }
+            val = val.trim();
+            if (val !== "") { rowArr[ci] = val; if (ci + 1 > maxC) maxC = ci + 1; }
+          }
+          if (rowArr.some(x => x && x.trim() !== "")) rows.push(rowArr);
+        }
+        if (rows.length) out.push({ name: sd.name, rows: rows.map(r => Array.from({ length: maxC }, (_, c) => r[c] || "")) });
+      }
+      return out;
+    }
+
+    function removeAccents(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D"); }
+    function normalizeText(s) { return removeAccents(s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ").trim(); }
+    function parseSmartNumber(rv) {
+      if (rv == null) return null;
+      let s = String(rv).trim(); if (!s || /^(n\/a|na|-|—|tbd|none|no quote|free|foc|không báo|无)$/i.test(s)) return null;
+      s = s.replace(/(usd|vnd|eur|jpy|cny|rmb|krw|sgd|đ|₫|\$|€|¥)/gi, "").replace(/\s+/g, "");
+      if (!/^[\-\d.,]+$/.test(s)) return null;
+      if (s.includes(".") && s.includes(",")) s = s.lastIndexOf(".") > s.lastIndexOf(",") ? s.replace(/,/g, "") : s.replace(/\./g, "").replace(",", ".");
+      else if (s.includes(",")) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", ".");
+      else if (s.includes(".") && (/^-?\d{1,3}(\.\d{3}){2,}$/.test(s) || /^-?\d{2,3}\.000$/.test(s))) s = s.replace(/\./g, "");
+      const n = Number(s); return Number.isFinite(n) && n >= 0 ? n : null;
+    }
+    function formatNum(n) {
+      if (n == null || !Number.isFinite(n)) return "-";
+      const isInt = Math.abs(n - Math.round(n)) < 1e-6;
+      return n >= 1000 && isInt ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US", { minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2 });
+    }
+
+    function detectSheetMapping(rows) {
+      let bestRow = 0, bestScore = -1;
+      const descP = [/description/i, /item\s*name/i, /part\s*name/i, /material/i, /spec/i, /product/i, /ten\s*hang/i, /hang\s*muc/i, /mo\s*ta/i, /quy\s*cach/i, /品名/, /名称/, /规格/];
+      const upP = [/unit\s*price/i, /u\s*\/\s*p/i, /u\.p/i, /don\s*gia/i, /\brate\b/i, /单价/];
+      const genP = [/\bprice\b/i, /\bgia\b/i, /价格/];
+      const totP = [/total/i, /amount/i, /thanh\s*tien/i, /tong/i, /总价/, /金额/, /合计/];
+      const qtyP = [/qty/i, /q'ty/i, /quantity/i, /so\s*luong/i, /\bsl\b/i, /数量/];
+      const unitP = [/\bunit\b/i, /\buom\b/i, /\bdvt\b/i, /don\s*vi/i, /单位/];
+      const codeP = [/part\s*no/i, /item\s*code/i, /ma\s*hang/i, /model/i, /sku/i, /型号/, /料号/];
+
+      for (let r = 0; r < Math.min(rows.length, 35); r++) {
+        let sc = 0, hd = false, hp = false;
+        for (const raw of (rows[r] || [])) {
+          const c = removeAccents(raw).toLowerCase().trim(); if (!c || c.length > 55) continue;
+          if (descP.some(p => p.test(c))) { sc += 4; hd = true; }
+          if (upP.some(p => p.test(c))) { sc += 5; hp = true; }
+          else if (genP.some(p => p.test(c)) && !totP.some(p => p.test(c))) { sc += 3; hp = true; }
+          if (qtyP.some(p => p.test(c))) sc += 2.5;
+          if (unitP.some(p => p.test(c)) && !upP.some(p => p.test(c))) sc += 2;
+        }
+        if (hd && hp) sc += 4;
+        if (sc > bestScore) { bestScore = sc; bestRow = r; }
+      }
+      const header = rows[bestRow] || [];
+      let descCol = -1, codeCol = -1, qtyCol = -1, unitCol = -1, priceCol = -1;
+      header.forEach((raw, c) => {
+        const cell = removeAccents(raw).toLowerCase().trim(); if (!cell) return;
+        if (priceCol === -1 && upP.some(p => p.test(cell))) priceCol = c;
+        if (descCol === -1 && descP.some(p => p.test(cell))) descCol = c;
+        if (codeCol === -1 && codeP.some(p => p.test(cell))) codeCol = c;
+        if (qtyCol === -1 && qtyP.some(p => p.test(cell))) qtyCol = c;
+        if (unitCol === -1 && unitP.some(p => p.test(cell)) && !upP.some(p => p.test(cell))) unitCol = c;
+      });
+      if (priceCol === -1) header.forEach((raw, c) => { const cell = removeAccents(raw).toLowerCase().trim(); if (priceCol === -1 && genP.some(p => p.test(cell)) && !totP.some(p => p.test(cell))) priceCol = c; });
+      if (descCol === -1) descCol = header.length > 1 ? 1 : 0;
+      if (priceCol === -1) {
+        const cnts = new Array(header.length).fill(0);
+        for (let r = bestRow + 1; r < Math.min(rows.length, bestRow + 15); r++) header.forEach((_, c) => { if (c !== qtyCol && parseSmartNumber(rows[r][c]) !== null) cnts[c]++; });
+        let mx = 0; cnts.forEach((v, c) => { if (v > mx) { mx = v; priceCol = c; } });
+      }
+      return { headerRow: bestRow, descCol, codeCol, qtyCol, unitCol, priceCol };
+    }
+
+    function extractQuoteItems(fileObj) {
+      const sheet = fileObj.sheets[fileObj.sheetIdx] || fileObj.sheets[0]; if (!sheet) return [];
+      const rows = sheet.rows || [], m = fileObj.mapping, items = [];
+      const stopW = /^(grand\s*total|sub[\-\s]*total|total|tong\s*cong|tong\s*tien|vat|thue|tax|note|ghi\s*chu|terms|validity|lead\s*time|payment|合计|总计|小计|备注)/i;
+      for (let r = m.headerRow + 1; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const d = (m.descCol >= 0 ? (row[m.descCol] || "") : "").trim();
+        const cd = (m.codeCol >= 0 && m.codeCol !== m.descCol ? (row[m.codeCol] || "") : "").trim();
+        const label = cd && d ? `[${cd}] ${d}` : (d || cd);
+        if (!label) { if (items.length && stopW.test(removeAccents(row.join(" ")).trim())) break; continue; }
+        const nc = removeAccents(label).trim();
+        if (stopW.test(nc)) { if (items.length) break; continue; }
+        const price = m.priceCol >= 0 ? parseSmartNumber(row[m.priceCol]) : null;
+        const qty = m.qtyCol >= 0 ? parseSmartNumber(row[m.qtyCol]) : null;
+        const unit = m.unitCol >= 0 ? (row[m.unitCol] || "").trim() : "";
+        if (price === null && qty === null && label.length > 120) continue;
+        if (price === null && qty === null && items.length && /thank|regard|confirm|bank/i.test(nc)) break;
+        items.push({ label, norm: normalizeText(label), tokens: new Set(normalizeText(label).split(" ").filter(t => t.length >= 2)), qty, unit, price });
+      }
+      return items;
+    }
+
+    function tokenSim(a, b) {
+      if (!a.size || !b.size) return 0;
+      let inter = 0;
+      for (const t of a) {
+        if (b.has(t)) inter++;
+        else { for (const x of b) if (t.length >= 4 && x.length >= 4 && (t.startsWith(x) || x.startsWith(t))) { inter += 0.85; break; } }
+      }
+      return inter / (a.size + b.size - inter);
+    }
+
+    function buildComparisonMatrix(parsedFiles, matchMode) {
+      const ext = parsedFiles.map(f => ({ file: f, items: extractQuoteItems(f) })), rows = [];
+      if (matchMode === "index") {
+        const maxL = Math.max(0, ...ext.map(e => e.items.length));
+        for (let i = 0; i < maxL; i++) {
+          const en = { label: "", qty: null, unit: "", prices: new Array(parsedFiles.length).fill(null), qtys: new Array(parsedFiles.length).fill(null) };
+          ext.forEach((e, vi) => {
+            const it = e.items[i]; if (!it) return;
+            if (!en.label) en.label = it.label; if (en.qty === null && it.qty !== null) en.qty = it.qty; if (!en.unit && it.unit) en.unit = it.unit;
+            en.prices[vi] = it.price; en.qtys[vi] = it.qty;
+          });
+          rows.push(en);
+        }
+      } else {
+        ext.forEach((e, vi) => {
+          for (const it of e.items) {
+            let bestR = null, bestS = 0;
+            for (const r of rows) {
+              if (r.prices[vi] !== null || r.qtys[vi] !== null) continue;
+              if (r.norm === it.norm) { bestR = r; bestS = 1; break; }
+              const s = tokenSim(r.tokens, it.tokens); if (s >= 0.58 && s > bestS) { bestS = s; bestR = r; }
+            }
+            if (bestR) {
+              bestR.prices[vi] = it.price; bestR.qtys[vi] = it.qty;
+              if (bestR.qty === null && it.qty !== null) bestR.qty = it.qty; if (!bestR.unit && it.unit) bestR.unit = it.unit;
+            } else {
+              const nr = { label: it.label, norm: it.norm, tokens: it.tokens, qty: it.qty, unit: it.unit, prices: new Array(parsedFiles.length).fill(null), qtys: new Array(parsedFiles.length).fill(null) };
+              nr.prices[vi] = it.price; nr.qtys[vi] = it.qty; rows.push(nr);
+            }
+          }
+        });
+      }
+
+      const vTot = new Array(parsedFiles.length).fill(0), vCnt = new Array(parsedFiles.length).fill(0), vWin = new Array(parsedFiles.length).fill(0);
+      let splitOpt = 0;
+      for (const r of rows) {
+        const dq = [...new Set(r.qtys.filter(q => q !== null && q > 0))];
+        r.qtyMismatch = dq.length > 1; r.qtyListText = dq.join(" / ");
+        const vp = r.prices.map((p, idx) => ({ p, idx })).filter(x => x.p !== null && x.p > 0);
+        if (vp.length) {
+          const minP = Math.min(...vp.map(x => x.p)), maxP = Math.max(...vp.map(x => x.p));
+          r.minPrice = minP; r.maxPrice = maxP;
+          r.bestVendors = vp.filter(x => Math.abs(x.p - minP) < 1e-6).map(x => x.idx);
+          r.worstVendors = maxP > minP ? vp.filter(x => Math.abs(x.p - maxP) < 1e-6).map(x => x.idx) : [];
+          r.diffPct = maxP > minP ? ((maxP - minP) / maxP) * 100 : 0;
+          r.bestVendors.forEach(vi => vWin[vi]++);
+          splitOpt += minP * ((r.qty !== null && r.qty > 0) ? r.qty : 1);
+        } else { r.minPrice = null; r.bestVendors = []; r.worstVendors = []; r.diffPct = 0; }
+        r.prices.forEach((p, vi) => {
+          if (p !== null && p > 0) {
+            vTot[vi] += p * ((r.qtys[vi] !== null && r.qtys[vi] > 0) ? r.qtys[vi] : ((r.qty !== null && r.qty > 0) ? r.qty : 1));
+            vCnt[vi]++;
+          }
+        });
+      }
+      const fullV = parsedFiles.map((_, i) => i).filter(i => rows.length > 0 && vCnt[i] === rows.length);
+      const pool = fullV.length ? fullV : parsedFiles.map((_, i) => i).filter(i => vCnt[i] > 0);
+      let bestIdx = -1, bestTot = Infinity;
+      for (const i of pool) if (vTot[i] < bestTot) { bestTot = vTot[i]; bestIdx = i; }
+      return { rows, vendorTotals: vTot, vendorQuotedCount: vCnt, vendorWinCount: vWin, bestOverallIdx: bestIdx, bestOverallTotal: Number.isFinite(bestTot) ? bestTot : 0, fullQuoteCount: fullV.length, splitOptimalTotal: splitOpt };
+    }
+
+    function shortVendorName(fn, idx) {
+      let c = String(fn || `NCC ${idx + 1}`).replace(/\.(xlsx|xlsm|xls)$/i, "").replace(/^(quotation|quote|baogia|bao_gia|rfq)[\s\-_]*/i, "");
+      return c.length > 24 ? c.slice(0, 22) + "…" : (c || `NCC ${idx + 1}`);
+    }
+
+    function initCompareContext(ctxKey, title, rawFiles) {
+      const parsedFiles = rawFiles.map((rf, idx) => ({
+        vendorLabel: rf.vendorLabel || shortVendorName(rf.filename, idx),
+        filename: rf.filename, sheets: rf.sheets || [], sheetIdx: 0,
+        mapping: detectSheetMapping((rf.sheets && rf.sheets[0] ? rf.sheets[0].rows : [])),
+        evalSpec: "Đạt Spec",
+        evalLead: "",
+        evalTerms: ""
+      }));
+      cmpContexts[ctxKey] = { title, parsedFiles, matchMode: "name", showRaw: false, showMapper: false, recommendNote: "" };
+      renderCompareWidget(ctxKey);
+    }
+
+    function setCmpOption(ctxKey, prop, val) { const ctx = cmpContexts[ctxKey]; if (!ctx) return; ctx[prop] = val; renderCompareWidget(ctxKey); }
+    function updateVendorEval(ctxKey, fIdx, field, val) { const ctx = cmpContexts[ctxKey]; if (ctx && ctx.parsedFiles[fIdx]) ctx.parsedFiles[fIdx][field] = val; }
+    function updateFileMap(ctxKey, fIdx, field, rawVal) {
+      const ctx = cmpContexts[ctxKey]; if (!ctx) return;
+      const f = ctx.parsedFiles[fIdx], val = parseInt(rawVal, 10);
+      if (field === "sheetIdx") { f.sheetIdx = val; f.mapping = detectSheetMapping((f.sheets[val] && f.sheets[val].rows) || []); }
+      else f.mapping[field] = val;
+      renderCompareWidget(ctxKey);
+    }
+
+    function buildCompareExportRows(ctx) {
+      const mat = buildComparisonMatrix(ctx.parsedFiles, ctx.matchMode);
+      const header = ["STT", "Hạng mục / Quy cách", "SL", "ĐVT", ...ctx.parsedFiles.map(f => f.vendorLabel + " (Đơn giá)"), "Giá thấp nhất", "NCC thấp nhất", "Chênh lệch (%)"];
+      const lines = [header];
+      mat.rows.forEach((r, i) => {
+        lines.push([
+          String(i + 1), r.label, r.qty !== null ? String(r.qty) : "", r.unit || "",
+          ...r.prices.map(p => p !== null ? String(p) : ""),
+          r.minPrice !== null ? String(r.minPrice) : "",
+          r.bestVendors.map(vi => ctx.parsedFiles[vi].vendorLabel).join(", "),
+          r.diffPct > 0 ? r.diffPct.toFixed(1) + "%" : "0%"
+        ]);
+      });
+      lines.push(["", "TỔNG CỘNG (SL x Đơn giá)", "", "", ...mat.vendorTotals.map((t, i) => mat.vendorQuotedCount[i] ? String(Math.round(t * 100) / 100) : ""), String(Math.round(mat.splitOptimalTotal * 100) / 100), "Tối ưu tách đơn", ""]);
+      lines.push(["", "Đánh giá Spec (ưu tiên 1)", "", "", ...ctx.parsedFiles.map(f => f.evalSpec || ""), "", "", ""]);
+      lines.push(["", "Thời gian giao hàng (Lead time)", "", "", ...ctx.parsedFiles.map(f => f.evalLead || ""), "", "", ""]);
+      lines.push(["", "Điều kiện VAT / Vận chuyển / TT", "", "", ...ctx.parsedFiles.map(f => f.evalTerms || ""), "", "", ""]);
+      if (ctx.recommendNote) lines.push(["", "ĐỀ XUẤT TRÌNH SẾP", "", "", ctx.recommendNote, "", "", ""]);
+      return lines;
+    }
+
+    function copyCompareToExcel(ctxKey) {
+      const ctx = cmpContexts[ctxKey]; if (!ctx) return;
+      copyText(buildCompareExportRows(ctx).map(r => r.map(c => String(c).replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n"), "Đã copy bảng so sánh (gồm Spec + Giá + Lead time)! Mở Excel dán Ctrl+V.");
+    }
+    function exportCompareCSV(ctxKey) {
+      const ctx = cmpContexts[ctxKey]; if (!ctx) return;
+      const csv = "\uFEFF" + buildCompareExportRows(ctx).map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      const a = document.createElement("a"); a.href = url; a.download = `SoSanhGia_TrinhSep_${(ctx.title || "RFQ").replace(/[^a-zA-Z0-9_-]/g, "_")}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast("Đã tải file CSV trình sếp!");
+    }
+
+    function renderCompareWidget(ctxKey) {
+      const ctx = cmpContexts[ctxKey], container = document.getElementById(ctxKey);
+      if (!ctx || !container) return;
+      const mat = buildComparisonMatrix(ctx.parsedFiles, ctx.matchMode);
+      const bestV = mat.bestOverallIdx >= 0 ? ctx.parsedFiles[mat.bestOverallIdx] : null;
+      const sav = (bestV && mat.bestOverallTotal > mat.splitOptimalTotal && mat.fullQuoteCount > 0) ? mat.bestOverallTotal - mat.splitOptimalTotal : 0;
+      const savPct = (bestV && mat.bestOverallTotal > 0 && sav > 0) ? (sav / mat.bestOverallTotal) * 100 : 0;
+
+      const kpiHtml = `
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Báo giá / Hạng mục</div><div class="kpi-val">${ctx.parsedFiles.length} NCC · ${mat.rows.length} hạng mục</div><div style="font-size:12px;color:#52525b;margin-top:2px;">Ưu tiên duyệt: Spec → Giá → Lead time</div></div>
+          <div class="kpi-card best"><div class="kpi-label">NCC tổng giá thấp nhất ${mat.fullQuoteCount ? '(báo đủ)' : ''}</div><div class="kpi-val">${bestV ? esc(bestV.vendorLabel) : 'Chưa đủ'}</div><div class="kpi-sub">${bestV ? `Tổng: ${formatNum(mat.bestOverallTotal)} (${mat.vendorQuotedCount[mat.bestOverallIdx]}/${mat.rows.length} mục)` : ''}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Tổng tối ưu nếu tách đơn</div><div class="kpi-val">${formatNum(mat.splitOptimalTotal)}</div><div class="kpi-sub">${sav > 0 ? `Tiết kiệm thêm ${formatNum(sav)} (-${savPct.toFixed(1)}%)` : 'Chọn rẻ nhất từng dòng'}</div></div>
+        </div>`;
+
+      const toolbarHtml = `
+        <div class="cmp-toolbar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="font-size:12.5px;font-weight:600;">Ghép dòng:</label>
+            <select class="light-input" onchange="setCmpOption('${ctxKey}', 'matchMode', this.value)">
+              <option value="name" ${ctx.matchMode === 'name' ? 'selected' : ''}>Tự khớp Tên / Mã hàng</option>
+              <option value="index" ${ctx.matchMode === 'index' ? 'selected' : ''}>Theo thứ tự dòng (1, 2, 3...)</option>
+            </select>
+            <button class="btn-outline btn-sm" onclick="setCmpOption('${ctxKey}', 'showMapper', ${!ctx.showMapper})">${ctx.showMapper ? 'Ẩn chỉnh cột' : '⚙ Chỉnh cột'}</button>
+            <button class="btn-outline btn-sm" onclick="setCmpOption('${ctxKey}', 'showRaw', ${!ctx.showRaw})">${ctx.showRaw ? 'Ẩn bảng gốc' : 'Xem bảng gốc'}</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-green btn-sm" onclick="copyCompareToExcel('${ctxKey}')">📋 Copy bảng trình Sếp sang Excel</button>
+            <button class="btn-yellow btn-sm" onclick="exportCompareCSV('${ctxKey}')">⬇ Tải CSV</button>
+          </div>
+        </div>`;
+
+      let mapperHtml = "";
+      if (ctx.showMapper) {
+        mapperHtml = `<div class="map-box"><strong>Chỉnh cột nhận diện cho từng file:</strong>` + ctx.parsedFiles.map((f, fi) => {
+          const sh = f.sheets[f.sheetIdx] || { rows: [] }, hr = sh.rows[f.mapping.headerRow] || [];
+          const colOpts = (sel, none) => (none ? `<option value="-1" ${sel === -1 ? 'selected' : ''}>(Không)</option>` : "") + Array.from({ length: Math.max(hr.length, 10) }, (_, c) => `<option value="${c}" ${sel === c ? 'selected' : ''}>${esc(hr[c] ? colIdxToLetter(c) + ': ' + hr[c].slice(0, 20) : 'Cột ' + colIdxToLetter(c))}</option>`).join("");
+          const shOpts = f.sheets.map((s, si) => `<option value="${si}" ${si === f.sheetIdx ? 'selected' : ''}>${esc(s.name)}</option>`).join("");
+          const hrOpts = Array.from({ length: Math.min(sh.rows.length, 30) }, (_, r) => `<option value="${r}" ${r === f.mapping.headerRow ? 'selected' : ''}>Dòng ${r + 1}: ${esc((sh.rows[r] || []).filter(Boolean).slice(0, 2).join(" | ").slice(0, 28))}</option>`).join("");
+          return `<div class="map-row"><div class="map-fname" title="${esc(f.filename)}">📄 ${esc(f.vendorLabel)}</div>
+            <label>Sheet:<select class="light-input" onchange="updateFileMap('${ctxKey}',${fi},'sheetIdx',this.value)">${shOpts}</select></label>
+            <label>Tiêu đề:<select class="light-input" onchange="updateFileMap('${ctxKey}',${fi},'headerRow',this.value)">${hrOpts}</select></label>
+            <label>Tên hàng:<select class="light-input" onchange="updateFileMap('${ctxKey}',${fi},'descCol',this.value)">${colOpts(f.mapping.descCol, false)}</select></label>
+            <label>SL:<select class="light-input" onchange="updateFileMap('${ctxKey}',${fi},'qtyCol',this.value)">${colOpts(f.mapping.qtyCol, true)}</select></label>
+            <label>Đơn giá:<select class="light-input" onchange="updateFileMap('${ctxKey}',${fi},'priceCol',this.value)">${colOpts(f.mapping.priceCol, false)}</select></label></div>`;
+        }).join("") + `</div>`;
+      }
+
+      const legendHtml = `<div class="legend" style="margin-bottom:8px;"><span><span class="leg-dot" style="background:#dcfce7;border:1.5px solid #22c55e;"></span>Giá thấp nhất</span><span><span class="leg-dot" style="background:#fef2f2;border:1px solid #fca5a5;"></span>Giá cao nhất</span><span><span class="leg-dot" style="background:#f4f4f5;border:1px solid #d4d4d8;"></span>Chưa báo / N/A</span></div>`;
+
+      let tableHtml = "";
+      if (!mat.rows.length) {
+        tableHtml = `<div class="panel" style="color:#b91c1c;">Chưa trích được dòng hàng nào. Hãy bấm <strong>"⚙ Chỉnh cột"</strong> để chọn đúng dòng tiêu đề và cột Đơn giá.</div>`;
+      } else {
+        const vHdrs = ctx.parsedFiles.map((f, i) => `<th class="num" title="${esc(f.filename)}">${esc(f.vendorLabel)}${i === mat.bestOverallIdx ? ' <span class="best-tag">RẺ NHẤT</span>' : ''}</th>`).join("");
+        const bRows = mat.rows.map((r, idx) => {
+          const qw = r.qtyMismatch ? `<span class="warn-qty" title="Lệch SL: ${esc(r.qtyListText)}">⚠ Lệch SL</span>` : "";
+          const pcs = r.prices.map((p, vi) => {
+            if (p === null || p <= 0) return `<td class="cell-miss">Chưa báo</td>`;
+            const isB = r.bestVendors.includes(vi), isW = !isB && r.worstVendors.includes(vi);
+            return `<td class="${isB ? 'num cell-best' : (isW ? 'num cell-worst' : 'num')}">${formatNum(p)}${isB ? ' <span class="best-tag">★</span>' : ''}</td>`;
+          }).join("");
+          const bNames = r.bestVendors.map(vi => ctx.parsedFiles[vi].vendorLabel).join(", ");
+          return `<tr><td>${idx + 1}</td><td><strong>${esc(r.label)}</strong>${qw}</td><td class="num">${r.qty !== null ? formatNum(r.qty) : '-'}</td><td>${esc(r.unit || '-')}</td>${pcs}<td>${r.minPrice !== null ? `<strong style="color:#15803d;">${formatNum(r.minPrice)}</strong><div style="font-size:11px;color:#52525b;">${esc(bNames)}</div>` : '-'}</td><td class="num">${r.diffPct > 0 ? `<span style="color:#15803d;font-weight:600;">-${r.diffPct.toFixed(1)}%</span>` : '0%'}</td></tr>`;
+        }).join("");
+
+        const totCells = mat.vendorTotals.map((t, vi) => {
+          const cnt = mat.vendorQuotedCount[vi];
+          const sub = cnt < mat.rows.length ? `<div style="font-size:11px;color:#b45309;">Báo ${cnt}/${mat.rows.length} mục</div>` : `<div style="font-size:11px;color:#15803d;">Đủ ${cnt}/${mat.rows.length} mục</div>`;
+          return `<td class="num ${vi === mat.bestOverallIdx ? 'cell-best' : ''}">${cnt ? formatNum(t) : '-'}${sub}</td>`;
+        }).join("");
+
+        const specCells = ctx.parsedFiles.map((f, vi) => `<td><select class="eval-input" onchange="updateVendorEval('${ctxKey}',${vi},'evalSpec',this.value)"><option ${f.evalSpec==='Đạt Spec'?'selected':''}>Đạt Spec</option><option ${f.evalSpec==='Lệch Spec (cần KT duyệt)'?'selected':''}>Lệch Spec (cần KT duyệt)</option><option ${f.evalSpec==='Chưa rõ Spec'?'selected':''}>Chưa rõ Spec</option></select></td>`).join("");
+        const leadCells = ctx.parsedFiles.map((f, vi) => `<td><input class="eval-input" type="text" value="${esc(f.evalLead)}" placeholder="VD: 10 ngày" oninput="updateVendorEval('${ctxKey}',${vi},'evalLead',this.value)" /></td>`).join("");
+        const termCells = ctx.parsedFiles.map((f, vi) => `<td><input class="eval-input" type="text" value="${esc(f.evalTerms)}" placeholder="VD: EXW, chưa VAT, Net 30" oninput="updateVendorEval('${ctxKey}',${vi},'evalTerms',this.value)" /></td>`).join("");
+
+        tableHtml = `
+          <div class="cmp-wrap"><table class="cmp">
+            <thead><tr><th style="width:40px;">STT</th><th style="min-width:190px;">Hạng mục / Quy cách</th><th class="num" style="width:60px;">SL</th><th style="width:55px;">ĐVT</th>${vHdrs}<th style="min-width:125px;">Thấp nhất</th><th class="num" style="width:82px;">Chênh lệch</th></tr></thead>
+            <tbody>${bRows}</tbody>
+            <tfoot>
+              <tr><td colspan="4">TỔNG CỘNG (SL × Đơn giá)</td>${totCells}<td colspan="2" style="color:#15803d;">Tách đơn: ${formatNum(mat.splitOptimalTotal)}</td></tr>
+              <tr class="eval-row"><td colspan="4">1. Đánh giá Spec (ưu tiên)</td>${specCells}<td colspan="2" style="font-size:11.5px;color:#52525b;">Ghi chú trình Sếp</td></tr>
+              <tr class="eval-row"><td colspan="4">2. Thời gian giao (Lead time)</td>${leadCells}<td colspan="2" rowspan="2"><input class="eval-input" type="text" value="${esc(ctx.recommendNote)}" placeholder="Đề xuất chọn NCC nào..." oninput="cmpContexts['${ctxKey}'].recommendNote=this.value" /></td></tr>
+              <tr class="eval-row"><td colspan="4">3. VAT / Vận chuyển / TT</td>${termCells}</tr>
+              <tr class="split-row"><td colspan="4">Số mục giá thấp nhất</td>${mat.vendorWinCount.map(w => `<td class="num">${w}/${mat.rows.length} mục</td>`).join("")}<td colspan="2">${sav > 0 ? `Tách đơn rẻ hơn ${savPct.toFixed(1)}%` : 'So sánh từng dòng'}</td></tr>
+            </tfoot>
+          </table></div>`;
+      }
+
+      const rawHtml = ctx.showRaw ? `<div style="margin-top:14px;"><strong style="font-size:13px;">Bảng gốc từng file:</strong><div class="quote-grid" style="margin-top:8px;">${ctx.parsedFiles.map(f => renderSheetsHtml(f.filename, f.sheets)).join("")}</div></div>` : "";
+      container.innerHTML = kpiHtml + toolbarHtml + mapperHtml + legendHtml + tableHtml + rawHtml;
+    }
+
+    function renderSheetsHtml(fn, sheets, err) {
+      if (err) return `<div class="panel" style="margin-bottom:0;"><strong>📄 ${esc(fn)}</strong><br><span style="color:#b91c1c;font-size:12px;">${esc(err)}</span></div>`;
+      if (!sheets || !sheets.length) return `<div class="panel" style="margin-bottom:0;"><strong>📄 ${esc(fn)}</strong><br><span style="color:#71717a;font-size:12px;">Trống.</span></div>`;
+      return `<div class="panel" style="margin-bottom:0;"><strong>📄 ${esc(fn)}</strong>` + sheets.map(s => `<div style="font-size:12px;font-weight:600;margin-top:8px;">Sheet: ${esc(s.name)}</div><div style="overflow-x:auto;"><table class="xls">${s.rows.slice(0, 60).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`).join("") + `</div>`;
+    }
+
+    async function previewSingleAttachment(mk, idx) {
+      const m = allEmails.find(x => x.mail_key === mk); if (!m || !m.attachments[idx]) return;
+      const a = m.attachments[idx], box = document.getElementById("singleAttPreview");
+      if (a.ext !== ".xlsx" && a.ext !== ".xlsm") {
+        box.innerHTML = `<div style="margin-top:8px;font-size:12.5px;color:#92400e;background:#fef3c7;padding:8px 10px;border-radius:6px;">File <strong>${esc(a.display_name)}</strong> (${esc(a.ext)}) không phải Excel — mở trong OneDrive &gt; SupplyChain_Hub &gt; attachments.</div>`;
+        return;
+      }
+      box.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#52525b;">Đang đọc Excel...</div>';
+      try { box.innerHTML = `<div style="margin-top:10px;">${renderSheetsHtml(a.display_name, a.demoSheets || await parseXlsxFile(await resolveAttFile(a)))}</div>`; }
+      catch (err) { box.innerHTML = `<div style="margin-top:10px;">${renderSheetsHtml(a.display_name, null, err.message)}</div>`; }
+    }
+
+    function renderProjects() {
+      const box = document.getElementById("projectList");
+      if (!allProjects.length) { box.innerHTML = '<div class="panel">Chưa có mã dự án/RFQ/PO/SO nào. Bấm <strong>"⚡ Kết nối Real-Time (OneDrive)"</strong> hoặc <strong>"Dữ liệu mẫu"</strong>.</div>'; return; }
+      box.innerHTML = allProjects.map((p, idx) => {
+        const attsHtml = p.attachments.length ? p.attachments.map(a => `<span class="att-chip">📄 ${esc(a.display_name)} <small>(${esc(a.from.split('<')[0].trim())})</small></span>`).join("") : '<span style="font-size:12px;color:#71717a;">Chưa có file đính kèm</span>';
+        const xc = p.attachments.filter(a => a.ext === ".xlsx" || a.ext === ".xlsm").length;
+        return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div><span class="badge b-code" style="font-size:13px;padding:4px 10px;">${esc(p.code)}</span><span style="font-size:13px;color:#52525b;margin-left:6px;">${p.emails.length} email · ${p.attachments.length} file</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;">${xc >= 1 ? `<button class="btn-green" onclick="compareProjectQuotes(${idx})">⚡ So sánh giá trình Sếp (${xc} file Excel)</button>` : ""}<button class="btn-yellow" onclick="copyComparePrompt('${esc(p.code)}')">Copy Prompt Copilot Basic</button></div></div><div style="margin-top:10px;">${attsHtml}</div><div id="projPreview_${idx}" style="margin-top:12px;"></div></div>`;
+      }).join("");
+    }
+
+    async function compareProjectQuotes(pIdx) {
+      const p = allProjects[pIdx], ck = `projPreview_${pIdx}`, box = document.getElementById(ck);
+      box.innerHTML = '<div style="font-size:13px;color:#52525b;">Đang đọc &amp; ghép cột đơn giá...</div>';
+      const loaded = [];
+      for (const a of p.attachments.filter(a => a.ext === ".xlsx" || a.ext === ".xlsm").slice(0, 6)) {
+        try {
+          const sheets = a.demoSheets || await parseXlsxFile(await resolveAttFile(a));
+          loaded.push({ vendorLabel: (a.from || "").split("<")[0].trim() || shortVendorName(a.display_name, loaded.length), filename: a.display_name, sheets });
+        } catch (err) { showToast(`Lỗi đọc ${a.display_name}: ${err.message}`); }
+      }
+      if (!loaded.length) box.innerHTML = '<div style="color:#b91c1c;font-size:13px;">Không đọc được file Excel nào.</div>';
+      else initCompareContext(ck, p.code, loaded);
+    }
+
+    function copyComparePrompt(code) {
+      copyText(`Tôi đính kèm báo giá các NCC cho mã ${code}. Hãy lập bảng so sánh trình sếp (STT | Hạng mục/Spec | SL | ĐVT | Đơn giá & Thành tiền từng NCC | NCC giá thấp nhất) và đánh giá theo 3 tiêu chí ưu tiên: (1) Đạt Spec yêu cầu, (2) Giá tốt nhất, (3) Thời gian giao hàng (Lead time) phù hợp, kèm cảnh báo mục báo thiếu/chưa VAT.`, `Đã copy Prompt so sánh giá cho ${code}!`);
+    }
+
+    function loadDirectDemoQuotes() { initCompareContext("directCompareArea", "PRJ-002212_TrinhSep", getDemoQuoteFiles()); showToast("Đã nạp 3 báo giá mẫu!"); }
+    document.getElementById("directXlsxPicker").addEventListener("change", async (evt) => {
+      const files = Array.from(evt.target.files || []).slice(0, 6); if (!files.length) return;
+      const box = document.getElementById("directCompareArea"); box.innerHTML = '<div class="panel">Đang đọc &amp; ghép cột...</div>';
+      const loaded = [];
+      for (let i = 0; i < files.length; i++) {
+        try { loaded.push({ vendorLabel: shortVendorName(files[i].name, i), filename: files[i].name, sheets: await parseXlsxFile(files[i]) }); }
+        catch (err) { showToast(`Lỗi ${files[i].name}: ${err.message}`); }
+      }
+      if (!loaded.length) box.innerHTML = '<div class="panel" style="color:#b91c1c;">Không đọc được file .xlsx nào.</div>';
+      else { initCompareContext("directCompareArea", "SoSanh_" + loaded.length + "_NCC", loaded); showToast(`Đã ghép xong ${loaded.length} báo giá!`); }
+      evt.target.value = "";
+    });
+  </script>
+</body>
+</html>
